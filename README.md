@@ -3,22 +3,102 @@
 This README would normally document whatever steps are necessary to get the
 application up and running.
 
-Things you may want to cover:
+#### __Updates__
+- 2020/08/04 Project started
 
-* Ruby version
+---
+### __System Requirement__
+  - __Backend & Frontend__
+    - Ruby version: *2.7.0*
+    - Rails version: *6.0.3.2*
+    - Main Database: *mysql:8.0.21*<br />
 
-* System dependencies
+---
+### __System dependencies__
+  - __[Docker](https://www.docker.com/) Environment__
+      - Docker
+      - Docker Compose
 
-* Configuration
+---
+### __Server Environments__
+  - __Development Server__
+    - URL : [http://localhost:3000](`http://localhost:3000`)
+  - __Staging Server__
+    - URL : `xxx.xxx.xxx.xxx`
+  - __Production Server__
+    - URL : `xxx.xxx.xxx.xxx`
 
-* Database creation
+---
+### __Configurations__
+  
+  __Rails__  
+    `/config/environments/production.rb` file are for production environment.
+    `/config/environments/staging.rb` files are for staging environment.
+    `/config/environments/development.rb` files are for development environment.
 
-* Database initialization
+  __.ENV__ 
+    `.env.production` files are for production environment.
+    `.env.staging` files are for staging environment.
+    `.env.development` files are for development environment.
 
-* How to run the test suite
+  __Docker__
+    There are several ways to deploy SFP projects but we recommend using __Docker__ and __Docker Compose__.
+    Go to [Docker](https://docs.docker.com/install/) for docker installation.  
+    Go to [Docker Compose](https://docs.docker.com/compose/install/) for docker compose installation.  
 
-* Services (job queues, cache servers, search engines, etc.)
+  __Server__  
+    `/config/puma.rb` is a configuration file for puma server.(Production only)  
+    Take a look at [Puma](https://github.com/puma/puma) for more details.
+    if you want to use <b>Nginx</b>,
+    Please take a look at [Nginx](https://github.com/puma/puma/blob/master/docs/nginx.md) for more details.  
 
-* Deployment instructions
+---
+### __Docker commands__
+```ruby
+##### Build Docker Images #####
 
-* ...
+# __for production__
+docker-compose build
+# __for staging__
+docker-compose -f docker-compose.stage.yml build
+# __for development__
+docker-compose -f docker-compose.dev.yml build
+```
+
+```ruby
+##### Create Database #####
+
+# __for production__
+docker-compose run --rm web api db:create
+# __for staging__
+docker-compose -f docker-compose.stage.yml run --rm web api db:create
+# __for development__
+docker-compose -f docker-compose.dev.yml run --rm api rake db:create
+```
+
+```ruby
+##### Initialize Database #####
+
+# __for production__
+docker-compose run --rm web rake db:migrate
+docker-compose run --rm web rake db:seed
+# __for staging__
+docker-compose -f docker-compose.stage.yml run --rm web rake db:migrate
+docker-compose -f docker-compose.stage.yml run --rm web rake db:seed
+# __for development__
+docker-compose -f docker-compose.dev.yml run --rm web rake db:migrate
+docker-compose -f docker-compose.dev.yml run --rm web rake db:seed
+
+
+```
+
+```ruby
+##### Run Docker Containers #####
+
+# __for production__
+docker-compose up -d
+# __for staging__
+docker-compose -f docker-compose.stage.yml up -d
+# __for development__
+docker-compose -f docker-compose.dev.yml up -d
+```
