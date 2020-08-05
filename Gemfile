@@ -54,6 +54,8 @@ gem 'rack-attack'
 gem 'rswag-api'
 gem 'rswag-ui'
 group :test do
+  gem 'rspec'
+  gem 'rspec-rails'
   gem 'rswag-specs'
 end
 # Erd

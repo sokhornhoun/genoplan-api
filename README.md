@@ -8,10 +8,10 @@ application up and running.
 
 ---
 ### __System Requirement__
-  - __Backend & Frontend__
+  - __Backend__
     - Ruby version: *2.7.0*
     - Rails version: *6.0.3.2*
-    - Main Database: *mysql:8.0.21*<br />
+    - Main Database: *mysql:8.0.21*
 
 ---
 ### __System dependencies__
@@ -36,13 +36,13 @@ application up and running.
     `/config/environments/staging.rb` files are for staging environment.
     `/config/environments/development.rb` files are for development environment.
 
-  __.ENV__ 
-    `.env.production` files are for production environment.
-    `.env.staging` files are for staging environment.
-    `.env.development` files are for development environment.
+  __.ENV__  
+    `.env.production` files are for production environment.  
+    `.env.staging` files are for staging environment.  
+    `.env.development` files are for development environment.  
 
-  __Docker__
-    There are several ways to deploy SFP projects but we recommend using __Docker__ and __Docker Compose__.
+  __Docker__  
+    There are several ways to deploy SFP projects but we recommend using __Docker__ and __Docker Compose__.  
     Go to [Docker](https://docs.docker.com/install/) for docker installation.  
     Go to [Docker Compose](https://docs.docker.com/compose/install/) for docker compose installation.  
 
@@ -101,4 +101,15 @@ docker-compose up -d
 docker-compose -f docker-compose.stage.yml up -d
 # __for development__
 docker-compose -f docker-compose.dev.yml up -d
+```
+
+---
+### __SWAGGER__
+<b>※SWAGGER is only for testing purpose on Development or Test Environment</b>
+
+```ruby
+##### Generate swagger.yml #####
+
+# __for development or test ONLY__
+RAILS_ENV=test rails rswag
 ```

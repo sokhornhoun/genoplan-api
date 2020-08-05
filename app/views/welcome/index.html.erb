@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ruby on Rails</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <style type="text/css" media="screen" charset="utf-8">
+    body {
+      font-family: Georgia, sans-serif;
+      line-height: 2rem;
+      font-size: 1.3rem;
+      background-color: white;
+      margin: 0;
+      padding: 0;
+      color: #000;
+    }
+
+    h1 {
+      font-weight: normal;
+      line-height: 2.8rem;
+      font-size: 2.5rem;
+      letter-spacing: -1px;
+      color: black;
+    }
+
+    p { font-family: monospace; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto 40px;
+      overflow: hidden;
+    }
+
+    section {
+      margin: 0 auto 2rem;
+      padding: 1rem 0 0;
+      text-align: center;
+    }
+
+    @media only screen and (max-width: 500px) {
+      h1 { font-size: 2rem; }
+
+      .version { font-size: 1.1rem; }
+    }
+
+    .welcome {
+      width: 600px;
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+  <section>
+    <p>
+      <a href="https://rubyonrails.org">
+        <img width="130" height="130" alt="Ruby on Rails" border="0" src="data:image/png;base64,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" />
+      </a>
+		</p>
+
+    <h1>Welcome! You&rsquo;re on Genoplan API server!</h1>
+    <% if !Rails.env.production? %>
+      <a href="/swagger"><h3>API Specification</h3></a>
+
+      <hr />
+      <p class="version">
+        <strong>Rails version:</strong> <%= Rails.version %><br />
+        <strong>Ruby version:</strong> <%= RUBY_DESCRIPTION %><br />
+
+        <strong>Database adapter:</strong> <%= ActiveRecord::Base.connection_config[:adapter] %><br />
+        <strong>Database charset:</strong> <%= ActiveRecord::Base.connection_config[:charset] %><br />
+        <strong>Database encoding:</strong> <%= ActiveRecord::Base.connection_config[:encoding] %><br />
+        <strong>Database :collation:</strong> <%= ActiveRecord::Base.connection_config[:collation] %><br />
+        <strong>Current database:</strong> <%= ActiveRecord::Base.connection.current_database %>
+      </p>
+    <% end %>
+  </section>
+</div>
+</body>
+</html>
