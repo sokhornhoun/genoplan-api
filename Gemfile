@@ -44,8 +44,6 @@ gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
 # .env
 gem 'dotenv-rails'
 # devise関連
-gem 'devise'
-gem 'devise-i18n'
 gem 'devise_token_auth'
 # CORS設定
 gem 'rack-cors'
