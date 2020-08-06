@@ -1,4 +1,4 @@
 FROM nginx
 
-COPY default.conf /etc/nginx/conf.d
-COPY nginx.conf /etc/nginx/nginx.conf
+COPY ./docker/nginx/default.conf /etc/nginx/conf.d
+COPY ./docker/nginx/nginx.conf /etc/nginx/nginx.conf

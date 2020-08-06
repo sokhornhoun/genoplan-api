@@ -46,6 +46,7 @@ services:
       - api
     volumes:
       - ./public:/app/public
+      - ./tmp/sockets:/genoplan_api/tmp/sockets
     environment:
       TZ: Asia/Tokyo
 
