@@ -1,0 +1,62 @@
+# docker-compose.local is for local development environment
+version: '3'
+
+volumes:
+  mysqldata:
+    driver_opts:
+      type: none
+      device: ./tmp/db
+      o: bind
+
+services:
+  api:
+    image: ${DOCKER_IMAGE_NAME-genoplan_dev_image}
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile.local
+    command: >
+      bash -c "rm -f ./tmp/pids/server.pid
+      && rails s -p 3000 -b 0.0.0.0"
+    container_name: genoplan_api
+    depends_on:
+      - db
+      - db-test
+    env_file:
+      - ./.env.local
+    environment:
+      RAILS_ENV: development
+      NODE_ENV: development
+      RAILS_MAX_THREADS: 5
+      WEB_CONCURRENCY: 1
+      TZ: Asia/Tokyo
+    volumes:
+      - .:/genoplan_api
+    ports:
+      - 3000:3000
+
+  db:
+    image: mysql:8.0.21
+    command: --default-authentication-plugin=mysql_native_password # ユーザーの認証方式変更
+    container_name: genoplan_db
+    volumes:
+      - ./tmp/db/mysql_data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: genoplan_dev
+      MYSQL_USER: genoplan
+      MYSQL_PASSWORD: pw12345
+      TZ: Asia/Tokyo
+  
+  db-test:
+    image: mysql:8.0.21
+    command: --default-authentication-plugin=mysql_native_password # ユーザーの認証方式変更
+    container_name: genoplan_db_test
+    volumes:
+      - ./tmp/db/mysql_test_data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: genoplan_test
+      MYSQL_USER: genoplan
+      MYSQL_PASSWORD: pw12345
+      TZ: Asia/Tokyo
+  
