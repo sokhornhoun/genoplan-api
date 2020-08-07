@@ -72,9 +72,9 @@ docker-compose -f docker-compose.local.yml build
 ##### Create Database #####
 
 # __for production__
-docker-compose run --rm web api db:create
+docker-compose run --rm api rake db:create
 # __for staging__
-docker-compose -f docker-compose.stage.yml run --rm web api db:create
+docker-compose -f docker-compose.stage.yml run --rm api rake db:create
 # __for development__
 docker-compose -f docker-compose.dev.yml run --rm api rake db:create
 # __for local__
@@ -85,17 +85,17 @@ docker-compose -f docker-compose.local.yml run --rm api rake db:create
 ##### Initialize Database #####
 
 # __for production__
-docker-compose run --rm web rake db:migrate
-docker-compose run --rm web rake db:seed
+docker-compose run --rm api rake db:migrate
+docker-compose run --rm api rake db:seed
 # __for staging__
-docker-compose -f docker-compose.stage.yml run --rm web rake db:migrate
-docker-compose -f docker-compose.stage.yml run --rm web rake db:seed
+docker-compose -f docker-compose.stage.yml run --rm api rake db:migrate
+docker-compose -f docker-compose.stage.yml run --rm api rake db:seed
 # __for development__
-docker-compose -f docker-compose.dev.yml run --rm web rake db:migrate
-docker-compose -f docker-compose.dev.yml run --rm web rake db:seed
+docker-compose -f docker-compose.dev.yml run --rm api rake db:migrate
+docker-compose -f docker-compose.dev.yml run --rm api rake db:seed
 # __for local__
-docker-compose -f docker-compose.local.yml run --rm web rake db:migrate
-docker-compose -f docker-compose.local.yml run --rm web rake db:seed
+docker-compose -f docker-compose.local.yml run --rm api rake db:migrate
+docker-compose -f docker-compose.local.yml run --rm api rake db:seed
 
 
 ```
