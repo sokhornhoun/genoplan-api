@@ -1,0 +1,60 @@
+admin_role = Role.find_by(name: 'admin')
+member_role = Role.find_by(name: 'member')
+merchant_role = Role.find_by(name: 'merchant')
+
+# seed Admins
+admin_count = 0
+20.times do |i|
+  attributes = {
+    email: "admin#{i+1}@mango.dev.com",
+    password: 'hogehoge',
+    password_confirmation: 'hogehoge',
+  }
+  admin = User.find_or_initialize_by(email: attributes[:email])
+  if admin.new_record?
+    admin = User.new(attributes)
+    admin.roles << admin_role
+    admin.skip_confirmation!
+    admin.save!
+    admin_count = i+1
+  end
+end
+puts "     --->Seeded #{admin_count} Admin role Users!"
+
+# seed Merchant
+member_count = 0
+100.times do |i|
+  attributes = {
+    email: "member#{i+1}@mango.dev.com",
+    password: 'hogehoge',
+    password_confirmation: 'hogehoge',
+  }
+  member = User.find_or_initialize_by(email: attributes[:email])
+  if member.new_record?
+    member = User.new(attributes)
+    member.roles << member_role
+    member.skip_confirmation!
+    member.save!
+    member_count = i+1
+  end
+end
+puts "     --->Seeded #{member_count} Member role Users!"
+
+# seed Members
+merchant_count = 0
+100.times do |i|
+  attributes = {
+    email: "merchant#{i+1}@mango.dev.com",
+    password: 'hogehoge',
+    password_confirmation: 'hogehoge',
+  }
+  merchant = User.find_or_initialize_by(email: attributes[:email])
+  if merchant.new_record?
+    merchant = User.new(attributes)
+    merchant.roles << merchant_role
+    merchant.skip_confirmation!
+    merchant.save!
+    merchant_count = i+1
+  end
+end
+puts "     --->Seeded #{merchant_count} Merchant role Users!"

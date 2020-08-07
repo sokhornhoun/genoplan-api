@@ -56,9 +56,11 @@ group :test do
   gem 'rspec-rails'
   gem 'rswag-specs'
 end
-# Erd
 group :development do
+  # Erd
   gem 'rails-erd'
+  # Faker
+  gem 'faker'
 end
 # json serializers
 gem 'active_model_serializers'

@@ -36,7 +36,7 @@ services:
 
   db:
     image: mysql:8.0.21
-    command: --default-authentication-plugin=mysql_native_password # ユーザーの認証方式変更
+    command: --collation-server=utf8mb4_general_ci --default-authentication-plugin=mysql_native_password # ユーザーの認証方式変更
     container_name: genoplan_db
     volumes:
       - ./tmp/db/mysql_data:/var/lib/mysql
@@ -49,7 +49,7 @@ services:
   
   db-test:
     image: mysql:8.0.21
-    command: --default-authentication-plugin=mysql_native_password # ユーザーの認証方式変更
+    command: --collation-server=utf8mb4_general_ci --default-authentication-plugin=mysql_native_password # ユーザーの認証方式変更
     container_name: genoplan_db_test
     volumes:
       - ./tmp/db/mysql_test_data:/var/lib/mysql

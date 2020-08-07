@@ -1,16 +1,14 @@
 admin_role = Role.find_or_create_by(name: 'admin')
-attributes = {
-  password: 'hogehoge',
-  password_confirmation: 'hogehoge',
-  email: 'admin@genoplan.dev.com',
-}
-admin = User.new(attributes)
-admin.roles << admin_role
-admin.skip_confirmation!
+member_role = Role.find_or_create_by(name: 'member')
+merchant_role = Role.find_or_create_by(name: 'merchant')
 
-if !admin.save
-  puts "There was some problems with persisting new admin user:"
-  admin.errors.full_messages.each do |error|
-    puts error
+%w(
+  seed_users
+).each do |seed|
+  puts "... Loading seed file: #{seed} ..."
+  begin
+    require_relative "#{Rails.env.downcase}/#{seed}"
+  rescue LoadError
+    puts "XXX Error: #{seed} file doesn't exist!!"
   end
 end
