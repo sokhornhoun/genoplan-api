@@ -46,6 +46,8 @@ services:
       MYSQL_USER: genoplan
       MYSQL_PASSWORD: pw12345
       TZ: Asia/Tokyo
+    ports:
+      - "33061:3306"
   
   db-test:
     image: mysql:8.0.21
@@ -59,4 +61,5 @@ services:
       MYSQL_USER: genoplan
       MYSQL_PASSWORD: pw12345
       TZ: Asia/Tokyo
-  
+    ports:
+      - "33062:3306"

@@ -34,5 +34,20 @@ module GenoplanApi
     # Middleware like session, flash, cookies can be added back manually.
     # Skip views, helpers and assets when generating a new resource.
     config.api_only = true
+
+    # for genoplan
+    config.time_zone = 'Asia/Tokyo'
+    config.i18n.default_locale = :ja
+    config.i18n.available_locales = [:ja]
+
+    # use rack attack
+    config.middleware.use Rack::Attack
+    # allow cross origin resource sharing(CORS) for APIs request
+    config.middleware.insert_before 0, Rack::Cors do
+      allow do
+        origins '*'
+        resource '/api/v1/*', :headers => :any, :methods => [:get, :post, :put, :patch, :options]
+      end
+    end
   end
 end
