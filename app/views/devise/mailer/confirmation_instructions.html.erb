@@ -1,0 +1,18 @@
+<p> <%= @resource.name %> 様</p>
+<p>
+ジェノプランへのログイン用メールアドレスとしてこのメールアドレス <%= @resource.email %> が指定されました。<br>
+このメールアドレスがお客様のものでお間違いなければ、下記のリンクをクリックしてください。
+</p>
+
+<%= link_to 'このメールアドレスを認証する', confirmation_url(@resource, {confirmation_token: @token, config: message['client-config'].to_s, redirect_url: message['redirect-url']}).html_safe %>
+<p>
+もし、このリクエストがお客様ご本人によるものでない場合はこのメールを破棄してください。<br>
+確認が行われない限りジェノプランへのユーザー登録は完了しません。
+</p>
+<br>
+<p>
+ご不明な点がございましたら下記アドレスにお問い合わせください。<br>
+<%= ENV['SITE_SUPPORT_MAIL'] %><br>
+</p>
+
+<%= render partial: 'shared/mail_footer' %>

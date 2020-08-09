@@ -14,6 +14,10 @@ ja:
       account_with_uid_destroyed: "'%{uid}' のアカウントは削除されました。"
       account_to_destroy_not_found: "削除するアカウントが見つかりません。"
       user_not_found: "ユーザーが見つかりません。"
+      render_update_error: "アカウント更新が失敗しました。"
+      render_update_success: "アカウント更新が成功しました。"
+      render_create_success: "アカウント登録が成功しました。"
+      render_create_error: "アカウント登録が失敗しました。"
     omniauth:
       not_allowed_redirect_url:  "'%{redirect_url}' へのリダイレクトは許可されていません。"
     passwords:
@@ -25,6 +29,10 @@ ja:
       password_not_required: "このアカウントはパスワードを要求していません。'%{provider}' を利用してログインしてください。"
       missing_passwords: "'Password', 'Password confirmation' パラメータが与えられていません。"
       successfully_updated: "パスワードの更新に成功しました。"
+      render_create_error: "パスワードリセットが失敗しました。"
+      render_update_error: "パスワードの更新が失敗しました。"
+    confirmations:
+      resended: "'%{email}' に再送信されました。"
   errors:
     messages:
       validate_sign_up_params: "リクエストボディに適切なアカウント新規登録データを送信してください。"

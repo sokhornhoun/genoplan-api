@@ -34,7 +34,7 @@ ja:
         action: "アカウント確認"
         greeting: "ようこそ、%{recipient}さん!"
         instruction: "次のリンクでメールアドレスの確認が完了します:"
-        subject: "【Enterprise Cloud Portal】アカウントの有効化について"
+        subject: "【ジェノプラン】アカウントの有効化について"
       password_change:
         greeting: "こんにちは、%{recipient}さん!"
         message: "あなたのパスワードが再設定されたことを通知します。"

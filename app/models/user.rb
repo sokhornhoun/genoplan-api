@@ -1,5 +1,5 @@
 class User < ApplicationRecord
-  devise :database_authenticatable, :validatable, :registerable, :confirmable
+  devise :database_authenticatable, :validatable, :recoverable, :registerable, :confirmable
   include DeviseTokenAuth::Concerns::User
   rolify
 end

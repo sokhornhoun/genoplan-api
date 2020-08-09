@@ -3,7 +3,7 @@ class ErrorsController < ActionController::Base
 
   # Rescue from Exception
   rescue_from Exception do |_exception|
-    render_internal_server_error('サーバで問題が発生しています。お手数ですが、後ほど再度アクセスしてください。')
+    render_error_json('サーバで問題が発生しています。お手数ですが、後ほど再度アクセスしてください。', nil, :internal_server_error)
   end
   # Rescue from RoutingError
   rescue_from ActionController::RoutingError do |_exception|
@@ -11,7 +11,7 @@ class ErrorsController < ActionController::Base
   end
   # Rescue from RecordNotFound
   rescue_from ActiveRecord::RecordNotFound do |_exception|
-    render_not_found('指定のリソースが見つかりませんでした。')
+    render_error_json('指定のリソースが見つかりませんでした。', nil, :not_found)
   end
 
   def show
