@@ -24,10 +24,20 @@ RSpec.configure do |config|
       paths: {},
       components: {
         securitySchemes: {
-          Bearer: {
-            type: :http,
-            scheme: :bearer, 
-            description: 'Credentials or access token for API'
+          Access_token: {
+            type: :apiKey,
+            name: 'access-token',
+            in: :header
+          },
+          Client: {
+            type: :apiKey,
+            name: 'client',
+            in: :header
+          },
+          Uid: {
+            type: :apiKey,
+            name: 'uid',
+            in: :header
           }
         }
       }
