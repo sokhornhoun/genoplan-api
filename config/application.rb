@@ -39,6 +39,7 @@ module GenoplanApi
     config.time_zone = 'Asia/Tokyo'
     config.i18n.default_locale = :ja
     config.i18n.available_locales = [:ja]
+    config.i18n.load_path += Dir["#{Rails.root}/config/locales/models/*.yml"]
 
     # use rack attack
     config.middleware.use Rack::Attack
@@ -46,7 +47,7 @@ module GenoplanApi
     config.middleware.insert_before 0, Rack::Cors do
       allow do
         origins '*'
-        resource '/api/v1/*', :headers => :any, :methods => [:get, :post, :put, :patch, :options]
+        resource '/api/v1/*', :headers => :any, :methods => [:get, :post, :put, :patch, :options], expose: ['access-token', 'client', 'uid', 'expiry']
       end
     end
   end
