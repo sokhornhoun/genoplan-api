@@ -10,7 +10,7 @@ class Api::V1::Auth::RegistrationsController < DeviseTokenAuth::RegistrationsCon
 
   # Render singup error
   def render_create_error
-    render_unprocessable_request(I18n.t('devise_token_auth.registrations.render_create_error'), resource_errors[:full_messages])
+    render_unprocessable_request(I18n.t('devise_token_auth.registrations.render_create_error'), @resource.errors)
   end
 
   # Render singup success
@@ -23,7 +23,7 @@ class Api::V1::Auth::RegistrationsController < DeviseTokenAuth::RegistrationsCon
   end
 
   def render_update_error
-    render_error_json(I18n.t('devise_token_auth.registrations.render_update_error'), resource_errors[:full_messages], :unprocessable_entity)
+    render_error_json(I18n.t('devise_token_auth.registrations.render_update_error'), @resource.errors, :unprocessable_entity)
   end
 
   def render_destroy_success

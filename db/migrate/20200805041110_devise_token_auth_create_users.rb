@@ -36,10 +36,19 @@ class DeviseTokenAuthCreateUsers < ActiveRecord::Migration[6.0]
       t.string   :last_sign_in_ip
 
       ## User Info
-      t.string :name
-      t.string :nickname
-      t.string :image
       t.string :email
+      t.string :image
+      t.string :first_name_kanji, null: false, limit: 32
+      t.string :last_name_kanji, null: false, limit: 32
+      t.string :first_name_kana, null: false, limit: 32
+      t.string :last_name_kana, null: false, limit: 32
+      # Address info
+      t.string :post_code, null: false, limit: 7
+      t.string :prefecture, null: false
+      t.string :city_town, null: false
+      t.string :address, default: '', null: false  
+      # Phone number
+      t.string :phone, default: '', null: false, limit: 32
 
       ## Tokens
       t.text :tokens
@@ -50,8 +59,8 @@ class DeviseTokenAuthCreateUsers < ActiveRecord::Migration[6.0]
     end
 
     add_index :users, :discarded_at
-    add_index :users, :email,                unique: true
-    add_index :users, [:uid, :provider],     unique: true
+    add_index :users, [:email, :discarded_at_unique], unique: true
+    add_index :users, [:uid, :provider, :discarded_at_unique], unique: true
     add_index :users, :reset_password_token, unique: true
     add_index :users, :confirmation_token,   unique: true
     # add_index :users, :unlock_token,       unique: true

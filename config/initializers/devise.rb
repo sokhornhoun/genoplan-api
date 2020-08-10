@@ -3,6 +3,7 @@ Devise.setup do |config|
   # If absent, mail is sent from "please-change-me-at-config-initializers-devise@example.com"
   config.mailer_sender = "support@myapp.com"
   config.confirm_within = 3.days
+  config.reconfirmable = true
 
   # ==> ORM configuration
   # Load and configure the ORM. Supports :active_record (default) and

@@ -21,6 +21,6 @@ class Api::V1::Auth::PasswordsController < DeviseTokenAuth::PasswordsController
   end
 
   def render_update_error
-    render_error_json(I18n.t('devise_token_auth.passwords.render_update_error'), resource_errors[:full_messages], :unprocessable_entity)
+    render_error_json(I18n.t('devise_token_auth.passwords.render_update_error'), @resource.errors, :unprocessable_entity)
   end
 end

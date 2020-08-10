@@ -23,6 +23,7 @@ ActiveRecord::Schema.define(version: 2020_08_07_045137) do
   end
 
   create_table "products", options: "ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci", force: :cascade do |t|
+    t.string "name", default: "", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
   end
@@ -70,10 +71,17 @@ ActiveRecord::Schema.define(version: 2020_08_07_045137) do
     t.datetime "last_sign_in_at"
     t.string "current_sign_in_ip"
     t.string "last_sign_in_ip"
-    t.string "name"
-    t.string "nickname"
-    t.string "image"
     t.string "email"
+    t.string "image"
+    t.string "first_name_kanji", limit: 32, null: false
+    t.string "last_name_kanji", limit: 32, null: false
+    t.string "first_name_kana", limit: 32, null: false
+    t.string "last_name_kana", limit: 32, null: false
+    t.string "post_code", limit: 7, null: false
+    t.string "prefecture", null: false
+    t.string "city_town", null: false
+    t.string "address", default: "", null: false
+    t.string "phone", limit: 32, default: "", null: false
     t.text "tokens"
     t.integer "discarded_at_unique", default: 0, null: false
     t.datetime "discarded_at"
@@ -81,9 +89,9 @@ ActiveRecord::Schema.define(version: 2020_08_07_045137) do
     t.datetime "updated_at", precision: 6, null: false
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["discarded_at"], name: "index_users_on_discarded_at"
-    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["email", "discarded_at_unique"], name: "index_users_on_email_and_discarded_at_unique", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
-    t.index ["uid", "provider"], name: "index_users_on_uid_and_provider", unique: true
+    t.index ["uid", "provider", "discarded_at_unique"], name: "index_users_on_uid_and_provider_and_discarded_at_unique", unique: true
   end
 
   create_table "users_roles", id: false, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci", force: :cascade do |t|

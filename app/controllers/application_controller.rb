@@ -26,7 +26,13 @@ class ApplicationController < ActionController::API
 
   # auth permitted parameters
   def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:email, :password, :password_confirmation])
+    devise_parameter_sanitizer.permit(:sign_up, keys: [
+                                      :email, :password, :password_confirmation,
+                                      :first_name_kanji, :last_name_kanji,
+                                      :first_name_kana, :last_name_kana,
+                                      :prefecture, :city_town, :address,
+                                      :post_code
+                                     ])
     devise_parameter_sanitizer.permit(:account_update, keys: [:name])
   end
 end

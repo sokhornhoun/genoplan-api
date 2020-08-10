@@ -61,6 +61,8 @@ group :development do
   gem 'rails-erd'
   # Faker
   gem 'faker'
+  # Japanese name
+  gem 'gimei'
 end
 # json serializers
 gem 'active_model_serializers'
@@ -72,4 +74,6 @@ gem 'pundit'
 gem 'rolify'
 # soft delete
 gem 'discard', '~> 1.2'
+#  Google's libphonenumber phone number validation
+gem 'telephone_number'
 #################################
