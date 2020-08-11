@@ -40,6 +40,7 @@ RSpec.describe 'api/auth', type: :request do
           prefecture: { type: :string },
           city_town: { type: :string },
           post_code: { type: :string },
+          phone: { type: :string },
         },
         required: ['email', 'password', 'password_confirmation', 'first_name_kanji', 'last_name_kanji', 'first_name_kana', 'last_name_kana', 'prefecture', 'city_town', 'post_code']
       }
@@ -71,7 +72,9 @@ RSpec.describe 'api/auth', type: :request do
         type: :object,
         properties: {
           email: { type: :string },
+          current_password: { type: :string },
           password: { type: :string },
+          password_confirmation: { type: :string },
           first_name_kanji: { type: :string },
           last_name_kanji: { type: :string },
           first_name_kana: { type: :string },
@@ -79,8 +82,8 @@ RSpec.describe 'api/auth', type: :request do
           prefecture: { type: :string },
           city_town: { type: :string },
           post_code: { type: :string },
-        },
-        required: ['email', 'password', 'first_name_kanji', 'last_name_kanji', 'first_name_kana', 'last_name_kana', 'prefecture', 'city_town', 'post_code']
+          phone: { type: :string },
+        }
       }
       response '200', 'Success' do xit end
       response '401', 'Access token is missing or invalid' do xit end
@@ -106,6 +109,13 @@ RSpec.describe 'api/auth', type: :request do
       tags 'Auth'
       consumes 'application/json'
       security []
+      parameter name: :user, in: :body, schema: {
+        type: :object,
+        properties: {
+          email: { type: :string },
+        },
+        required: ['email']
+      }
       response '200', 'Success' do xit end
       response '401', 'Access token is missing or invalid' do xit end
       response '500', 'Internal Server Error' do xit end
