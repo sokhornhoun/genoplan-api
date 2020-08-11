@@ -11,7 +11,7 @@ require "action_mailer/railtie"
 require "action_mailbox/engine"
 require "action_text/engine"
 require "action_view/railtie"
-# require "action_cable/engine"
+require "action_cable/engine"
 # require "sprockets/railtie"
 # require "rails/test_unit/railtie"
 
@@ -47,7 +47,7 @@ module GenoplanApi
     config.middleware.insert_before 0, Rack::Cors do
       allow do
         origins '*'
-        resource '/api/v1/*', :headers => :any, :methods => [:get, :post, :put, :patch, :options], expose: ['access-token', 'client', 'uid', 'expiry']
+        resource '/api/v1/*', :headers => :any, :methods => [:get, :post, :put, :patch, :delete, :options], expose: ['access-token', 'client', 'uid', 'expiry']
       end
     end
   end
