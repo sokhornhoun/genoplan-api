@@ -12,7 +12,7 @@ Rails.application.routes.draw do
         passwords: 'api/v1/auth/passwords',
         confirmations: 'api/v1/auth/confirmations',
       }
-      resource :user, defaults: { format: :json }, only: [:show] do
+      resource :users, defaults: { format: :json }, only: [:show] do
         # custom user routes
       end
     end

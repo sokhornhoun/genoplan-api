@@ -12,6 +12,10 @@ class ApplicationController < ActionController::API
     false
   end
 
+  def getSerialize(resource, options={})
+    ActiveModelSerializers::SerializableResource.new(resource, options).as_json
+  end
+
   # Set time for application
   def set_app_time
     @APP_DB_CURRENT_TIME = DateTime.current.strftime('%Y-%m-%d %H:%M:%S')
