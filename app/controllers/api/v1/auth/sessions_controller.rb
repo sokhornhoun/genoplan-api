@@ -21,8 +21,8 @@ class Api::V1::Auth::SessionsController < DeviseTokenAuth::SessionsController
     render_success_json(I18n.t('devise.sessions.signed_out'))
   end
 
-  # Render unauthorized for failed Login
+  # Render bad request for failed Login
   def render_create_error_bad_credentials
-    render_unauthorized(I18n.t('devise_token_auth.sessions.bad_credentials'))
+    render_bad_request(I18n.t('devise_token_auth.sessions.bad_credentials'))
   end
 end

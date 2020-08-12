@@ -39,6 +39,7 @@ RSpec.describe 'api/auth', type: :request do
           last_name_kana: { type: :string },
           prefecture: { type: :string },
           city_town: { type: :string },
+          address: { type: :string },
           post_code: { type: :string },
           phone: { type: :string },
         },
@@ -81,6 +82,7 @@ RSpec.describe 'api/auth', type: :request do
           last_name_kana: { type: :string },
           prefecture: { type: :string },
           city_town: { type: :string },
+          address: { type: :string },
           post_code: { type: :string },
           phone: { type: :string },
         }
