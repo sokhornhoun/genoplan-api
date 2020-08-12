@@ -76,4 +76,6 @@ gem 'rolify'
 gem 'discard', '~> 1.2'
 #  Google's libphonenumber phone number validation
 gem 'telephone_number'
+# sendgrid
+gem 'sendgrid-ruby'
 #################################

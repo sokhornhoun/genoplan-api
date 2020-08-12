@@ -54,7 +54,7 @@ Rails.application.configure do
 
   config.logger = Logger.new("log/development.log", 2, 50 * 1024 * 1024)
 
-  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.delivery_method = (ENV.fetch('MAIL_DELIVERY_METHOD') { 'smtp' }).to_sym
   config.action_mailer.default_url_options = { host: ENV['SITE_DOMAIN'] }
   config.action_mailer.smtp_settings = {
     address: ENV['SMTP_ADDRESS'],

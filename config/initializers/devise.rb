@@ -1,7 +1,7 @@
 Devise.setup do |config|
   # The e-mail address that mail will appear to be sent from
   # If absent, mail is sent from "please-change-me-at-config-initializers-devise@example.com"
-  config.mailer_sender = "support@myapp.com"
+  config.mailer_sender = ENV.fetch('SMTP_DEFAULT_MAIL'){ "support@myapp.com" }
   config.confirm_within = 3.days
   config.reconfirmable = true
 
