@@ -31,8 +31,15 @@ class ApplicationController < ActionController::API
                                       :first_name_kanji, :last_name_kanji,
                                       :first_name_kana, :last_name_kana,
                                       :prefecture, :city_town, :address,
-                                      :post_code
+                                      :post_code, :phone
                                      ])
-    devise_parameter_sanitizer.permit(:account_update, keys: [:name])
+
+    devise_parameter_sanitizer.permit(:account_update, keys: [
+                                      :email, :password, :password_confirmation,
+                                      :first_name_kanji, :last_name_kanji,
+                                      :first_name_kana, :last_name_kana,
+                                      :prefecture, :city_town, :address,
+                                      :post_code, :phone
+                                    ])
   end
 end

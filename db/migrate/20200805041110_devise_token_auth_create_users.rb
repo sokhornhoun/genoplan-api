@@ -37,7 +37,6 @@ class DeviseTokenAuthCreateUsers < ActiveRecord::Migration[6.0]
 
       ## User Info
       t.string :email
-      t.string :image
       t.string :first_name_kanji, null: false, limit: 32
       t.string :last_name_kanji, null: false, limit: 32
       t.string :first_name_kana, null: false, limit: 32
@@ -48,12 +47,15 @@ class DeviseTokenAuthCreateUsers < ActiveRecord::Migration[6.0]
       t.string :city_town, null: false
       t.string :address, default: '', null: false  
       # Phone number
-      t.string :phone, default: '', null: false, limit: 32
+      t.string :phone, limit: 32
+
+      # loyalty points
+      t.integer :loyalty_points_balance, default: 0, unsigned: true
 
       ## Tokens
       t.text :tokens
 
-      t.integer :discarded_at_unique, null: false, default: 0
+      t.integer :discarded_at_unique, null: false, default: 0, unsigned: true
       t.datetime :discarded_at
       t.timestamps
     end

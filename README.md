@@ -115,11 +115,11 @@ docker-compose -f docker-compose.local.yml up -d
 
 ---
 ### __SWAGGER__
-<b>※SWAGGER is only for testing purpose on Development or Test Environment</b>
+※SWAGGER is only for testing purpose on Development or Test Environment
 
 ```ruby
 ##### Generate swagger.yml #####
 
 # __for development or test ONLY__
-RAILS_ENV=test rails rswag
+docker-compose -f docker-compose.local.yml run --rm api RAILS_ENV=test rails rswag
 ```

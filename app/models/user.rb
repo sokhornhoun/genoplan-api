@@ -21,7 +21,16 @@ class User < ApplicationRecord
   validates :last_name_kana, presence: true, length: { maximum: 16 }
   validates :prefecture, presence: true
   validates :city_town, presence: true
-  validates :post_code, presence: true, length: { is: 7 }, format: { with: /\A\d+\z/ }
+  validates :post_code, length: { is: 7 }, format: { with: /\A\d*\z/ }
+  validates :loyalty_points_balance, numericality: {only_integer: true, greater_than_or_equal_to: 0}
+  validates :image, attached: false, content_type: ['image/png', 'image/jpg', 'image/jpeg'], size: {less_than: 2.megabytes}
+
+  # relations
+  has_one_attached :image, dependent: :purge_later
+  has_many :ship_addresses, class_name: 'UserShipAddress', dependent: :destroy
+  has_many :orders, dependent: :destroy
+  has_many :promotion_codes, dependent: :destroy
+  has_many :loyalty_point_transactions, class_name: 'UserLoyaltyPoint', dependent: :destroy
 
   # withdrawal
   def withdrawal
