@@ -121,5 +121,5 @@ docker-compose -f docker-compose.local.yml up -d
 ##### Generate swagger.yml #####
 
 # __for development or test ONLY__
-docker-compose -f docker-compose.local.yml run --rm api RAILS_ENV=test rails rswag
+docker-compose -f docker-compose.local.yml run --rm api rails rswag RAILS_ENV=test
 ```

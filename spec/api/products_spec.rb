@@ -15,7 +15,7 @@ RSpec.describe 'api/products', type: :request do
 
   # Insert product
   path '/api/v1/products' do
-    post 'Insert product' do
+    post 'Insert product (ADMIN ONLY)' do
       tags 'Products'
       consumes 'application/json'
       security [Access_token: [], Client: [], Uid: []]
@@ -51,7 +51,7 @@ RSpec.describe 'api/products', type: :request do
 
   # Update product
   path '/api/v1/products/{id}' do
-    patch 'Update product' do
+    patch 'Update product (ADMIN ONLY)' do
       tags 'Products'
       consumes 'application/json'
       security [Access_token: [], Client: [], Uid: []]
@@ -75,7 +75,7 @@ RSpec.describe 'api/products', type: :request do
 
   # Delete product
   path '/api/v1/products/{id}' do
-    delete 'Delete product' do
+    delete 'Delete product (ADMIN ONLY)' do
       tags 'Products'
       consumes 'application/json'
       security [Access_token: [], Client: [], Uid: []]

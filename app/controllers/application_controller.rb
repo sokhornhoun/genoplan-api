@@ -1,11 +1,21 @@
 class ApplicationController < ActionController::API
+  include Pundit
   include JsonRenderable
   include DeviseTokenAuth::Concerns::SetUserByToken
   before_action :configure_permitted_parameters, if: :devise_controller?
   before_action :authenticate_api_v1_user!, unless: :skip_authenticate_user
   before_action :set_app_time
 
+  rescue_from Pundit::NotAuthorizedError do |_exception|
+    head :forbidden
+  end
+
   protected
+
+  # define for pundit user
+  def pundit_user
+    current_api_v1_user
+  end
 
   # Set true to skip authentication
   def skip_authenticate_user

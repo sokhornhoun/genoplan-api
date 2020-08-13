@@ -32,6 +32,11 @@ class User < ApplicationRecord
   has_many :promotion_codes, dependent: :destroy
   has_many :loyalty_point_transactions, class_name: 'UserLoyaltyPoint', dependent: :destroy
 
+  # check role
+  def isRole?(role)
+    has_role? role
+  end
+
   # withdrawal
   def withdrawal
     User.transaction{
