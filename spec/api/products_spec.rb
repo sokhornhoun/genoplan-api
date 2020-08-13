@@ -1,0 +1,88 @@
+require 'swagger_helper'
+
+RSpec.describe 'api/products', type: :request do
+  # List products
+  path '/api/v1/products' do
+    get 'List Products' do
+      tags 'Products'
+      consumes 'application/json'
+      security [Access_token: [], Client: [], Uid: []]
+      response '200', 'Success' do xit end
+      response '401', 'Access token is missing or invalid' do xit end
+      response '500', 'Internal Server Error' do xit end
+    end
+  end
+
+  # Insert product
+  path '/api/v1/products' do
+    post 'Insert product' do
+      tags 'Products'
+      consumes 'application/json'
+      security [Access_token: [], Client: [], Uid: []]
+      parameter name: :product, in: :body, schema: {
+        type: :object,
+        properties: {
+          name: { type: :string },
+          description: { type: :string },
+          price: { type: :string },
+          promotionable: { type: :boolean },
+          point_usable: { type: :boolean },
+        },
+        required: ['name']
+      }
+      response '200', 'Success' do xit end
+      response '401', 'Access token is missing or invalid' do xit end
+      response '500', 'Internal Server Error' do xit end
+    end
+  end
+
+  # Product detail
+  path '/api/v1/products/{id}' do
+    get 'Product detail' do
+      tags 'Products'
+      consumes 'application/json'
+      security [Access_token: [], Client: [], Uid: []]
+      parameter name: :id, in: :path, required: true, type: :integer, description: "The product ID."
+      response '200', 'Success' do xit end
+      response '401', 'Access token is missing or invalid' do xit end
+      response '500', 'Internal Server Error' do xit end
+    end
+  end
+
+  # Update product
+  path '/api/v1/products/{id}' do
+    patch 'Update product' do
+      tags 'Products'
+      consumes 'application/json'
+      security [Access_token: [], Client: [], Uid: []]
+      parameter name: :id, in: :path, required: true, type: :integer, description: "The product ID."
+      parameter name: :product, in: :body, schema: {
+        type: :object,
+        properties: {
+          name: { type: :string },
+          description: { type: :string },
+          price: { type: :string },
+          promotionable: { type: :boolean },
+          point_usable: { type: :boolean },
+        },
+        required: ['name']
+      }
+      response '200', 'Success' do xit end
+      response '401', 'Access token is missing or invalid' do xit end
+      response '500', 'Internal Server Error' do xit end
+    end
+  end
+
+  # Delete product
+  path '/api/v1/products/{id}' do
+    delete 'Delete product' do
+      tags 'Products'
+      consumes 'application/json'
+      security [Access_token: [], Client: [], Uid: []]
+      parameter name: :id, in: :path, required: true, type: :integer, description: "The product ID."
+      response '200', 'Success' do xit end
+      response '401', 'Access token is missing or invalid' do xit end
+      response '500', 'Internal Server Error' do xit end
+    end
+  end
+end

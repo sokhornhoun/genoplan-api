@@ -13,7 +13,8 @@ Rails.application.routes.draw do
         confirmations: 'api/v1/auth/confirmations',
       }
       get '/user', to: 'users#show'
+      
+      resources :products
     end
   end
-  resources :products
 end
