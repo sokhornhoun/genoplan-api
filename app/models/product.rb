@@ -15,4 +15,8 @@ class Product < ApplicationRecord
 
   # accepts nested attributes
   accepts_nested_attributes_for :images, allow_destroy: true, reject_if: proc { |att| att['file'].blank? }
+
+  def getTax
+    price * ApplicationController::TAX_RATE
+  end
 end

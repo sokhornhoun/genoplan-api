@@ -14,8 +14,11 @@ Rails.application.routes.draw do
       }
       get '/user', to: 'users#show'
       
-      resources :products
-      get '/products/check_info/:id', to: 'products#check_info'
+      resources :products do
+        member do
+          get 'check_info'
+        end
+      end
     end
   end
 end

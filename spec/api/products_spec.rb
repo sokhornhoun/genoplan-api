@@ -105,7 +105,7 @@ RSpec.describe 'api/products', type: :request do
   end
 
   # Check product info
-  path '/api/v1/products/check_info/{id}' do
+  path '/api/v1/products/{id}/check_info' do
     get 'Check product info' do
       tags 'Products'
       consumes 'application/json'

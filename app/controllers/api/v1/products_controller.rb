@@ -45,40 +45,34 @@ class Api::V1::ProductsController < ApplicationController
     render_success_json('削除しました。')
   end
 
-  # GET /api/v1/products/check_info/1
+  # GET /api/v1/products/1/check_info
   def check_info
     amount = params[:amount].to_i
     points = params[:points].to_i
     price = @api_v1_product.price.to_i
+    vat = (amount * @api_v1_product.getTax).to_i
     sub_total = amount * price
     discount = 0
     
     # validation params
-    return render_error_json('Invalid amount') if amount < 0
-    return render_error_json('Invalid points') if points < 0
+    if amount <= 0 || points < 0
+      raise Exception.new 'Invalid'
+    end
 
     # promotion code
-    if params[:promo_code]
-      return render_error_json('Not support promotion code') if !@api_v1_product.promotionable
-
-      promotion_code = PromotionCode.find_by(user_id: current_api_v1_user.id, code: params[:promo_code])
-      return render_error_json('Invalid promotion code') if !promotion_code
-
+    if params[:promo_code].present?
+      promotion_code = PromotionCode.find_by!(user_id: current_api_v1_user.id, code: params[:promo_code])
       discount += promotion_code.value.to_i
     end
 
     # points
-    if params[:points]
-      return render_error_json('Not support points') if !@api_v1_product.point_usable
-      return render_error_json('Not enought points') if current_api_v1_user.loyalty_points_balance < points
-
+    if params[:points].present?
+      raise Exception.new 'Invalid' unless current_api_v1_user.has_sufficient_loyalty_points? points
       discount += points
     end
 
-    # VAT 10%
-    total = sub_total - discount
-    vat = total * 10 / 100
-    total += vat
+    # total price
+    total = vat + sub_total - discount
 
     render_success_json('Success', {
       id: @api_v1_product.id,
