@@ -40,6 +40,8 @@ module GenoplanApi
     config.i18n.default_locale = :ja
     config.i18n.available_locales = [:ja]
     config.i18n.load_path += Dir["#{Rails.root}/config/locales/models/*.yml"]
+    config.action_controller.log_warning_on_csrf_failure = false
+    config.active_storage.routes_prefix = '/img'
 
     # use rack attack
     config.middleware.use Rack::Attack

@@ -22,6 +22,12 @@ class ApplicationController < ActionController::API
     false
   end
 
+  # parse boolean
+  def parse_boolean(value)
+    ActiveRecord::Type::Boolean.new.deserialize(value)
+  end
+
+  # active record serializer
   def getSerialize(resource, options={})
     ActiveModelSerializers::SerializableResource.new(resource, options).as_json
   end

@@ -78,4 +78,6 @@ gem 'discard', '~> 1.2'
 gem 'telephone_number'
 # sendgrid
 gem 'sendgrid-ruby'
+# image processor
+gem "mini_magick"
 #################################

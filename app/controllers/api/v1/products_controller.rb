@@ -53,6 +53,11 @@ class Api::V1::ProductsController < ApplicationController
 
     # Only allow a trusted parameter "white list" through.
     def api_v1_product_params
-      params.permit(:name, :description, :price, :promotionable, :point_usable)
+      params.permit(
+        :name, :description, :price, :promotionable, :point_usable,
+        images_attributes: [
+          :id, :_destroy, :file
+        ]
+      )
     end
 end

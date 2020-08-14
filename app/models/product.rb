@@ -12,4 +12,7 @@ class Product < ApplicationRecord
   # validation
   validates :name, presence: true
   validates :price, numericality: {greater_than_or_equal_to: 0}, format: { with: /\A\d{1,10}(\.\d{0,2})*\z/ }
+
+  # accepts nested attributes
+  accepts_nested_attributes_for :images, allow_destroy: true, reject_if: proc { |att| att['file'].blank? }
 end

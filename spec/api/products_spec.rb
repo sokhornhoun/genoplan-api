@@ -17,7 +17,7 @@ RSpec.describe 'api/products', type: :request do
   path '/api/v1/products' do
     post 'Insert product (ADMIN ONLY)' do
       tags 'Products'
-      consumes 'application/json'
+      consumes 'multipart/form-data'
       security [Access_token: [], Client: [], Uid: []]
       parameter name: :product, in: :body, schema: {
         type: :object,
@@ -25,11 +25,16 @@ RSpec.describe 'api/products', type: :request do
           name: { type: :string },
           description: { type: :string },
           price: { type: :string },
-          promotionable: { type: :boolean },
-          point_usable: { type: :boolean },
+          promotionable: { type: :boolean, default: true },
+          point_usable: { type: :boolean, default: true },
+          'images_attributes[0][file]': {
+            type: :file,
+            description: "Product's image"
+          },
         },
         required: ['name']
       }
+      
       response '200', 'Success' do xit end
       response '401', 'Access token is missing or invalid' do xit end
       response '500', 'Internal Server Error' do xit end
@@ -53,7 +58,7 @@ RSpec.describe 'api/products', type: :request do
   path '/api/v1/products/{id}' do
     patch 'Update product (ADMIN ONLY)' do
       tags 'Products'
-      consumes 'application/json'
+      consumes 'multipart/form-data'
       security [Access_token: [], Client: [], Uid: []]
       parameter name: :id, in: :path, required: true, type: :integer, description: "The product ID."
       parameter name: :product, in: :body, schema: {
@@ -62,8 +67,21 @@ RSpec.describe 'api/products', type: :request do
           name: { type: :string },
           description: { type: :string },
           price: { type: :string },
-          promotionable: { type: :boolean },
-          point_usable: { type: :boolean },
+          promotionable: { type: :boolean, default: true },
+          point_usable: { type: :boolean, default: true },
+          'images_attributes[0][id]': {
+            type: :integer,
+            description: "Product's ID"
+          },
+          'images_attributes[0][file]': {
+            type: :file,
+            default: nil,
+            description: "Product's image"
+          },
+          'images_attributes[0][_destroy]': {
+            type: :boolean,
+            description: "TRUE to delete Product's image"
+          },
         },
         required: ['name']
       }
