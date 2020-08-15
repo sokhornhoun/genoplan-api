@@ -37,6 +37,11 @@ class User < ApplicationRecord
     has_role? role
   end
 
+  # check sufficient points
+  def has_sufficient_loyalty_points?(points)
+    points >= 0 && points <= loyalty_points_balance
+  end
+
   # withdrawal
   def withdrawal
     User.transaction{

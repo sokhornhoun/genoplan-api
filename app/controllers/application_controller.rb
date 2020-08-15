@@ -10,6 +10,9 @@ class ApplicationController < ActionController::API
     head :forbidden
   end
 
+  # tax rate
+  TAX_RATE = 0.1
+
   protected
 
   # define for pundit user
