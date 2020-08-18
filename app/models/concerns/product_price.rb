@@ -1,0 +1,31 @@
+module ProductPrice
+  extend ActiveSupport::Concern
+
+  included do
+    def self.get_total_price_details(items:, promo_code:, points:)
+      sub_total = 0
+      items.each do |it|
+        item = Product.find(it[:id].to_i)
+        sub_total += item.get_price(it[:quantity].to_i) if item
+      end
+      sub_total = sub_total.to_i
+      point_total = (points*ApplicationController::POINT_XCHANGE_RATE).ceil
+      promotion_total = 0
+      if promo_code.present?
+        promotion = PromotionCode.find_by!(code: promo_code)
+        if promotion
+          promotion_total = promotion.value.to_i
+        end
+      end
+      sub_total_with_discount = (sub_total - point_total - promotion_total).ceil
+      tax_total = (sub_total_with_discount*ApplicationController::TAX_RATE).ceil
+      {
+        sub_total: sub_total,
+        point_total: point_total,
+        promotion_total: promotion_total,
+        tax_total: tax_total,
+        total: sub_total_with_discount+tax_total
+      }
+    end
+  end
+end

@@ -105,15 +105,28 @@ RSpec.describe 'api/products', type: :request do
   end
 
   # Check product info
-  path '/api/v1/products/{id}/check_info' do
-    get 'Check product info' do
+  path '/api/v1/products/get_total_price_details' do
+    post 'Get product total price details' do
       tags 'Products'
       consumes 'application/json'
       security [Access_token: [], Client: [], Uid: []]
-      parameter name: :id, in: :path, required: true, type: :integer, description: "The product ID."
-      parameter name: :amount, in: :query, required: true, type: :integer, description: "The amount of product."
-      parameter name: :promo_code, in: :query, required: false, type: :string, description: "The promotion code."
-      parameter name: :points, in: :query, required: false, type: :integer, description: "The number of points."
+      parameter name: :product, in: :body, schema: {
+        type: :object,
+        properties: {
+          items: {
+            type: :array,
+            items: {
+              type: :object,
+              properties: {
+                id: {type: :integer},
+                quantity: {type: :integer}
+              }
+            }
+          },
+          promo_code: {type: :string},
+          points: {type: :integer},
+        }
+      }
       response '200', 'Success' do xit end
       response '401', 'Access token is missing or invalid' do xit end
       response '500', 'Internal Server Error' do xit end

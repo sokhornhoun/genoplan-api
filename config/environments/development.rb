@@ -60,9 +60,17 @@ Rails.application.configure do
     address: ENV['SMTP_ADDRESS'],
     port: ENV['SMTP_PORT'],
     domain: ENV['SITE_DOMAIN'],
-    user_name: ENV['SMTP_USERNAME'],  
+    user_name: ENV['SMTP_USERNAME'],
     password: ENV['SMTP_PASSWORD'],
     authentication: :login,
     enable_starttls_auto: true
   }
+
+  config.aws_sns_client = Aws::SNS::Client.new(
+    access_key_id: ENV['AWS_SNS_ACCESS_KEY_ID'],
+    secret_access_key: ENV['AWS_SNS_SECRET_ACCESS_KEY'],
+    region: "ap-southeast-1"
+  )
+  config.phone_available_countries = [:jp, :kh]
+  config.hosts << /[a-z0-9]+\.ngrok\.io/
 end

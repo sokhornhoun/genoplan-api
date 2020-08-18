@@ -48,6 +48,9 @@ class DeviseTokenAuthCreateUsers < ActiveRecord::Migration[6.0]
       t.string :address, default: '', null: false  
       # Phone number
       t.string :phone, limit: 32
+      t.string :country_code, limit: 8
+      # Stripe
+      t.string :stripe_customer_id
 
       # loyalty points
       t.integer :loyalty_points_balance, default: 0, unsigned: true
@@ -65,6 +68,7 @@ class DeviseTokenAuthCreateUsers < ActiveRecord::Migration[6.0]
     add_index :users, [:uid, :provider, :discarded_at_unique], unique: true
     add_index :users, :reset_password_token, unique: true
     add_index :users, :confirmation_token,   unique: true
+    add_index :users, :stripe_customer_id
     # add_index :users, :unlock_token,       unique: true
   end
 end

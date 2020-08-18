@@ -12,6 +12,8 @@ class ApplicationController < ActionController::API
 
   # tax rate
   TAX_RATE = 0.1
+  POINT_XCHANGE_RATE = 1.0
+  POINT_AWARD_RATE = 0.1
 
   protected
 

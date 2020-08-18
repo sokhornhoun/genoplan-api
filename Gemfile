@@ -80,4 +80,12 @@ gem 'telephone_number'
 gem 'sendgrid-ruby'
 # image processor
 gem "mini_magick"
+# aws sdk core
+gem "aws-sdk-rails"
+gem 'aws-sdk-sns', '~> 1.1'
+# delay job
+gem "delayed_job_active_record"
+gem "daemons"
+# stripe sdk
+gem 'stripe'
 #################################

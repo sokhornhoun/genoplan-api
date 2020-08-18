@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_08_11_060936) do
+ActiveRecord::Schema.define(version: 2020_08_14_124338) do
 
   create_table "active_storage_attachments", options: "ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci", force: :cascade do |t|
     t.string "name", null: false
@@ -33,13 +33,26 @@ ActiveRecord::Schema.define(version: 2020_08_11_060936) do
     t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
   end
 
+  create_table "delayed_jobs", options: "ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci", force: :cascade do |t|
+    t.integer "priority", default: 0, null: false
+    t.integer "attempts", default: 0, null: false
+    t.text "handler", null: false
+    t.text "last_error"
+    t.datetime "run_at"
+    t.datetime "locked_at"
+    t.datetime "failed_at"
+    t.string "locked_by"
+    t.string "queue"
+    t.datetime "created_at", precision: 6
+    t.datetime "updated_at", precision: 6
+    t.index ["priority", "run_at"], name: "delayed_jobs_priority"
+  end
+
   create_table "line_items", options: "ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci", force: :cascade do |t|
     t.bigint "order_id", null: false
     t.bigint "product_id", null: false
     t.integer "quantity", null: false, unsigned: true
     t.decimal "price", precision: 12, scale: 2, default: "0.0"
-    t.decimal "promotion", precision: 12, scale: 2, default: "0.0"
-    t.decimal "tax", precision: 12, scale: 2, default: "0.0"
     t.datetime "discarded_at"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
@@ -62,17 +75,20 @@ ActiveRecord::Schema.define(version: 2020_08_11_060936) do
     t.bigint "user_ship_address_id", null: false
     t.string "number", limit: 32, null: false
     t.string "email"
-    t.decimal "price_total", precision: 12, scale: 2, default: "0.0"
+    t.decimal "sub_total", precision: 12, scale: 2, default: "0.0"
     t.decimal "promotion_total", precision: 12, scale: 2, default: "0.0"
+    t.decimal "point_total", precision: 12, scale: 2, default: "0.0"
     t.decimal "tax_total", precision: 12, scale: 2, default: "0.0"
     t.decimal "shipment_total", precision: 12, scale: 2, default: "0.0"
+    t.decimal "total", precision: 12, scale: 2, default: "0.0"
     t.integer "payment_state", default: 0
     t.integer "shipment_type", default: 0
     t.integer "shipment_state"
-    t.string "token", null: false
+    t.string "token", default: "", null: false
     t.string "charge_id"
     t.string "customer_id"
     t.integer "payment_gateway", null: false
+    t.string "error_message"
     t.datetime "completed_at"
     t.datetime "discarded_at"
     t.datetime "created_at", precision: 6, null: false
@@ -122,7 +138,6 @@ ActiveRecord::Schema.define(version: 2020_08_11_060936) do
     t.bigint "user_id", null: false
     t.bigint "order_id", null: false
     t.integer "loyalty_points", default: 0, null: false
-    t.integer "balance", default: 0, null: false, unsigned: true
     t.boolean "is_awarded", default: false
     t.datetime "discarded_at"
     t.datetime "created_at", precision: 6, null: false
@@ -176,6 +191,8 @@ ActiveRecord::Schema.define(version: 2020_08_11_060936) do
     t.string "city_town", null: false
     t.string "address", default: "", null: false
     t.string "phone", limit: 32
+    t.string "country_code", limit: 8
+    t.string "stripe_customer_id"
     t.integer "loyalty_points_balance", default: 0, unsigned: true
     t.text "tokens"
     t.integer "discarded_at_unique", default: 0, null: false, unsigned: true
@@ -186,6 +203,7 @@ ActiveRecord::Schema.define(version: 2020_08_11_060936) do
     t.index ["discarded_at"], name: "index_users_on_discarded_at"
     t.index ["email", "discarded_at_unique"], name: "index_users_on_email_and_discarded_at_unique", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.index ["stripe_customer_id"], name: "index_users_on_stripe_customer_id"
     t.index ["uid", "provider", "discarded_at_unique"], name: "index_users_on_uid_and_provider_and_discarded_at_unique", unique: true
   end
 

@@ -13,10 +13,15 @@ Rails.application.routes.draw do
         confirmations: 'api/v1/auth/confirmations',
       }
       get '/user', to: 'users#show'
+
+      # Stripe
+      scope "/stripe_fb3e931bd9e7a84354fb", controller: :stripe do
+        post :execute_payment
+      end
       
       resources :products do
-        member do
-          get 'check_info'
+        collection do
+          post 'get_total_price_details'
         end
       end
     end

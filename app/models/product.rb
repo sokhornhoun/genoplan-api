@@ -1,5 +1,6 @@
 class Product < ApplicationRecord
   include Discard::Model
+  include ProductPrice
 
   # discard default scope
   default_scope -> { kept }
@@ -16,7 +17,7 @@ class Product < ApplicationRecord
   # accepts nested attributes
   accepts_nested_attributes_for :images, allow_destroy: true, reject_if: proc { |att| att['file'].blank? }
 
-  def getTax
-    price * ApplicationController::TAX_RATE
+  def get_price(quantity)
+    quantity > 0 ? (price * quantity) : 0
   end
 end

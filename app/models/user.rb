@@ -2,6 +2,8 @@ class User < ApplicationRecord
   devise :database_authenticatable, :validatable, :recoverable, :registerable, :confirmable
   include DeviseTokenAuth::Concerns::User
   include Discard::Model
+  include PhoneNumber
+  include StripeUser
   rolify
 
   after_discard do
@@ -10,6 +12,9 @@ class User < ApplicationRecord
   after_undiscard do
     update_columns(discarded_at_unique: 0)
   end
+
+  # callbacks
+  before_save :set_counttry_code_from_phone
 
   # discard default scope
   default_scope -> { kept }
@@ -24,6 +29,7 @@ class User < ApplicationRecord
   validates :post_code, length: { is: 7 }, format: { with: /\A\d*\z/ }
   validates :loyalty_points_balance, numericality: {only_integer: true, greater_than_or_equal_to: 0}
   validates :image, attached: false, content_type: ['image/png', 'image/jpg', 'image/jpeg'], size: {less_than: 2.megabytes}
+  validate :check_valid_phone_number
 
   # relations
   has_one_attached :image, dependent: :purge_later
@@ -47,5 +53,23 @@ class User < ApplicationRecord
     User.transaction{
       self.discard
     }
+  end
+
+  def token_validation_response
+    as_json(except: %i[tokens created_at updated_at stripe_customer_id])
+  end
+
+  private
+
+  def set_counttry_code_from_phone
+    if phone.present?
+      self.country_code = get_country_code_from_phone(phone)
+    end
+  end
+
+  def check_valid_phone_number
+    if phone.present?
+      errors.add(:phone, :invalid) if !valid_phone_number?(phone)
+    end
   end
 end
