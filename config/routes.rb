@@ -12,7 +12,12 @@ Rails.application.routes.draw do
         passwords: 'api/v1/auth/passwords',
         confirmations: 'api/v1/auth/confirmations',
       }
+      # user
       get '/user', to: 'users#show'
+      get '/user/promo_code', to: 'users#promo_code'
+      get '/user/bookmarked_ship_address', to: 'users#bookmarked_ship_address'
+      get '/user/orders', to: 'users#orders'
+      get '/users', to: 'users#index'
 
       # Stripe
       scope "/stripe_fb3e931bd9e7a84354fb", controller: :stripe do

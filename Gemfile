@@ -88,4 +88,9 @@ gem "delayed_job_active_record"
 gem "daemons"
 # stripe sdk
 gem 'stripe'
+# paginator
+gem 'kaminari'
+# excel, csv
+gem 'caxlsx'
+gem 'caxlsx_rails'
 #################################

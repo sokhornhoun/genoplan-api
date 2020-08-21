@@ -37,6 +37,7 @@ module GenoplanApi
 
     # for genoplan
     config.time_zone = 'Asia/Tokyo'
+    config.active_record.default_timezone = :local
     config.i18n.default_locale = :ja
     config.i18n.available_locales = [:ja]
     config.i18n.load_path += Dir["#{Rails.root}/config/locales/models/*.yml"]

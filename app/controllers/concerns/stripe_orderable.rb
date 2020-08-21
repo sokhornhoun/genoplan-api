@@ -33,10 +33,10 @@ module StripeOrderable
           order.charge_id = charge.id
           # finalize order
           order.paid!
-          # update user's point balance
-          user.decrement!(:loyalty_points_balance, order_info[:points])
           # send mail
           # UserMailer.payment_completed(user).deliver_later
+          # update user's point balance
+          user.loyalty_points_balance -= (order_info[:points]).to_i.abs
         else
           raise 'エラーです'
         end

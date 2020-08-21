@@ -55,16 +55,17 @@ module JsonRenderable
       }, status: status
     end
 
-
     #
     # 成功のレスポンスを返す。
     #
-    def render_success_json(message='Success', response=nil)
-      render json: {
+    def render_success_json(message='Success', response=nil, pagination=nil)
+      json = {
         success: true,
         message: message,
         data: response
-      }, status: :ok
+      }
+      json[:pagination] = pagination if pagination
+      render json: json, status: :ok
     end
   end
 end

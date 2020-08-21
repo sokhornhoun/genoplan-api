@@ -19,6 +19,9 @@ class User < ApplicationRecord
   # discard default scope
   default_scope -> { kept }
 
+  # scope
+  scope :with_roles, ->(roles) { where(roles: {name: roles}) }
+
   # validation
   validates :first_name_kanji, presence: true, length: { maximum: 8 }
   validates :last_name_kanji, presence: true, length: { maximum: 8 }
@@ -43,6 +46,16 @@ class User < ApplicationRecord
     has_role? role
   end
 
+  # latest promotion code
+  def latest_promo_code
+    promotion_codes.last
+  end
+
+  # bookmarked ship address
+  def bookmarked_ship_address
+    ship_addresses.where(is_bookmarked: true).order(updated_at: :desc).first
+  end
+
   # check sufficient points
   def has_sufficient_loyalty_points?(points)
     points >= 0 && points <= loyalty_points_balance
@@ -56,7 +69,7 @@ class User < ApplicationRecord
   end
 
   def token_validation_response
-    as_json(except: %i[tokens created_at updated_at stripe_customer_id])
+    ActiveModelSerializers::SerializableResource.new(self, {}).as_json
   end
 
   private
