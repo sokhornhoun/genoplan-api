@@ -1,0 +1,16 @@
+wb = xlsx_package.workbook
+wb.add_worksheet(name: "Products List") do |sheet|
+  sheet.add_row [
+    Product.human_attribute_name("name"),
+    Product.human_attribute_name("price"),
+    Product.human_attribute_name("description"),
+  ]
+
+  products.each do |product|
+    sheet.add_row [
+      product.name,
+      number_to_currency(product.price),
+      product.description,
+    ]
+  end
+end

@@ -29,6 +29,17 @@ Rails.application.routes.draw do
           post 'get_total_price_details'
         end
       end
+
+      # Admin
+      namespace :admin do
+        # Exports
+        scope '/exports', controller: :exports, defaults: { format: 'xlsx' } do
+          get :users
+          get :products
+          get :orders
+        end
+      end
+      # END Admin
     end
   end
 end

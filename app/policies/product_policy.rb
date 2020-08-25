@@ -37,4 +37,8 @@ class ProductPolicy < ApplicationPolicy
   def destroy?
     user.isRole?(:admin)
   end
+
+  def export?
+    user.isRole?(:admin)
+  end
 end

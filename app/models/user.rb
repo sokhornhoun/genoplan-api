@@ -46,6 +46,11 @@ class User < ApplicationRecord
     has_role? role
   end
 
+  # get full name
+  def full_name
+    "#{last_name_kanji} #{first_name_kanji}"
+  end
+
   # latest promotion code
   def latest_promo_code
     promotion_codes.last
