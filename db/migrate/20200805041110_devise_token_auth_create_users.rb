@@ -51,6 +51,11 @@ class DeviseTokenAuthCreateUsers < ActiveRecord::Migration[6.0]
       t.string :country_code, limit: 8
       # Stripe
       t.string :stripe_customer_id
+      # Merchant ID
+      t.string :merchant_id, limit: 16
+      t.datetime :upgrated_to_merchant_at
+      # point status
+      t.integer :referral_status
 
       # loyalty points
       t.integer :loyalty_points_balance, default: 0, unsigned: true
@@ -66,8 +71,9 @@ class DeviseTokenAuthCreateUsers < ActiveRecord::Migration[6.0]
     add_index :users, :discarded_at
     add_index :users, [:email, :discarded_at_unique], unique: true
     add_index :users, [:uid, :provider, :discarded_at_unique], unique: true
-    add_index :users, :reset_password_token, unique: true
-    add_index :users, :confirmation_token,   unique: true
+    add_index :users, [:reset_password_token, :discarded_at_unique], unique: true
+    add_index :users, [:confirmation_token, :discarded_at_unique],   unique: true
+    add_index :users, [:merchant_id, :discarded_at_unique],   unique: true
     add_index :users, :stripe_customer_id
     # add_index :users, :unlock_token,       unique: true
   end

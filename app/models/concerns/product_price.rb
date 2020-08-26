@@ -2,7 +2,7 @@ module ProductPrice
   extend ActiveSupport::Concern
 
   included do
-    def self.get_total_price_details(items:, promo_code:, points:)
+    def self.get_total_price_details(user:, items:, promo_code:, points:)
       sub_total = 0
       items.each do |it|
         item = Product.find(it[:id].to_i)
@@ -12,7 +12,7 @@ module ProductPrice
       point_total = (points*ApplicationController::POINT_XCHANGE_RATE).ceil
       promotion_total = 0
       if promo_code.present?
-        promotion = PromotionCode.find_by!(code: promo_code)
+        promotion = PromotionCode.usable(user).find_by!(code: promo_code)
         if promotion
           promotion_total = promotion.value.to_i
         end

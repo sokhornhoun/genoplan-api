@@ -5,6 +5,7 @@ merchant_role = Role.find_or_create_by(name: 'merchant')
 %w(
   seed_users
   seed_products
+  seed_orders
 ).each do |seed|
   puts "... Loading seed file: #{seed} ..."
   begin
