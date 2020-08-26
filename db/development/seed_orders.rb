@@ -2,7 +2,8 @@
 order_count = 0
 100.times do |i|
   user = User.order('RAND()').first
-  promo_code = user.promotion_codes.first
+  promo_code = nil
+
 
   order_items = []
   ship_address = {
@@ -25,6 +26,7 @@ order_count = 0
 
   # total price
   total_price_details = Product.get_total_price_details(
+    user: user,
     items: order_items,
     promo_code: promo_code ? promo_code.code : '',
     points: Faker::Number.between(from: 0, to: 50) * 100
@@ -47,6 +49,16 @@ order_count = 0
   order = Order.find_or_initialize_by(token: attributes[:token])
   if order.new_record?
     order = Order.new(attributes)
+    # product line items
+    order_items.each do |item|
+      product = Product.find(item[:id])
+      item_attr = {
+        product_id: product.id,
+        quantity: item[:quantity],
+        price: product.price,
+      }
+      order.line_items.build(item_attr)
+    end
     order.set_ship_address_form_params(ship_address)
     order.paid!
     order_count = i+1

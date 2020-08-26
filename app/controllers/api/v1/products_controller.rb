@@ -56,6 +56,7 @@ class Api::V1::ProductsController < ApplicationController
     end
 
     total_price_details = Product.get_total_price_details(
+                            user: current_api_v1_user,
                             items: params[:items],
                             promo_code: promo_code,
                             points: points

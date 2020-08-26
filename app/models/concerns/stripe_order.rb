@@ -2,9 +2,9 @@ module StripeOrder
   extend ActiveSupport::Concern
 
   included do
-    def self.new_stripe_order(user_id, order_info, customer_id, token)
+    def self.new_stripe_order(user, order_info, customer_id, token)
       order = Order.new
-      order.user_id = user_id
+      order.user_id = user.id
       order.token = token
       order.customer_id = customer_id
       order.payment_gateway = Order.payment_gateways[:stripe]
@@ -13,6 +13,7 @@ module StripeOrder
       order.set_ship_address_form_params(order_info[:ship_address])
       # total price
       total_price_details = Product.get_total_price_details(
+        user: user,
         items: order_info[:items],
         promo_code: order_info[:promo_code],
         points: order_info[:points]
@@ -36,6 +37,7 @@ module StripeOrder
       if order_info[:points] > 0
         order.build_used_point_transactions(order_info[:points])
       end
+
       order
     end
   end

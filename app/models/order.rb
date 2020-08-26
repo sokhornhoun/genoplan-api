@@ -68,6 +68,15 @@ class Order < ApplicationRecord
     self.loyalty_point_transactions.build(point_trans_attributes)
   end
 
+  def build_awarded_point_transactions(owner_id, points)
+    point_trans_attributes = {
+      user_id: owner_id,
+      loyalty_points: points,
+      is_awarded: true
+    }
+    self.loyalty_point_transactions.build(point_trans_attributes)
+  end
+
   def paid!
     self.payment_state = Order.payment_states[:paid]
     self.completed_at = DateTime.current

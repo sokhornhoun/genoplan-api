@@ -193,16 +193,20 @@ ActiveRecord::Schema.define(version: 2020_08_14_124338) do
     t.string "phone", limit: 32
     t.string "country_code", limit: 8
     t.string "stripe_customer_id"
+    t.string "merchant_id", limit: 16
+    t.datetime "upgrated_to_merchant_at"
+    t.integer "referral_status"
     t.integer "loyalty_points_balance", default: 0, unsigned: true
     t.text "tokens"
     t.integer "discarded_at_unique", default: 0, null: false, unsigned: true
     t.datetime "discarded_at"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
+    t.index ["confirmation_token", "discarded_at_unique"], name: "index_users_on_confirmation_token_and_discarded_at_unique", unique: true
     t.index ["discarded_at"], name: "index_users_on_discarded_at"
     t.index ["email", "discarded_at_unique"], name: "index_users_on_email_and_discarded_at_unique", unique: true
-    t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.index ["merchant_id", "discarded_at_unique"], name: "index_users_on_merchant_id_and_discarded_at_unique", unique: true
+    t.index ["reset_password_token", "discarded_at_unique"], name: "index_users_on_reset_password_token_and_discarded_at_unique", unique: true
     t.index ["stripe_customer_id"], name: "index_users_on_stripe_customer_id"
     t.index ["uid", "provider", "discarded_at_unique"], name: "index_users_on_uid_and_provider_and_discarded_at_unique", unique: true
   end

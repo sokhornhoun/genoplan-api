@@ -4,8 +4,8 @@ class User < ApplicationRecord
   include Discard::Model
   include PhoneNumber
   include StripeUser
-  include ToCSV
-  rolify
+  include ToCsv
+  rolify :before_add => :before_add_method
 
   after_discard do
     update_columns(discarded_at_unique: self.id)
@@ -14,7 +14,15 @@ class User < ApplicationRecord
     update_columns(discarded_at_unique: 0)
   end
 
+  # payment gateway
+  enum referral_status: {
+    copper: 1,  # 銅
+    platinum: 2, # プラチナ
+    diamond: 3, # ダイヤ
+  }, _prefix: true
+
   # callbacks
+  before_create :build_promotion_code
   before_save :set_counttry_code_from_phone
 
   # discard default scope
@@ -67,6 +75,24 @@ class User < ApplicationRecord
     points >= 0 && points <= loyalty_points_balance
   end
 
+  # upgrade to merchant
+  def upgrade_to_merchant
+    self.with_lock do
+      if self.has_role? :member
+        self.remove_role :member
+        self.add_role :merchant
+      end
+      save!
+    end
+  end
+
+  # 
+  def add_awarded_points(awarded_point)
+    self.with_lock do
+      self.increment!(:loyalty_points_balance, awarded_point)
+    end
+  end
+
   # withdrawal
   def withdrawal
     User.transaction{
@@ -90,5 +116,19 @@ class User < ApplicationRecord
     if phone.present?
       errors.add(:phone, :invalid) if !valid_phone_number?(phone)
     end
+  end
+
+  def before_add_method(role)
+    if role.name.to_sym == :merchant and self.merchant_id.blank?
+      self.merchant_id = loop do
+        uq_id = "M#{SecureRandom.hex(4)}"
+        break uq_id unless self.class.with_discarded.exists?(merchant_id: uq_id)
+      end
+      self.upgrated_to_merchant_at = DateTime.current
+    end
+  end
+
+  def build_promotion_code
+    self.promotion_codes.build
   end
 end
