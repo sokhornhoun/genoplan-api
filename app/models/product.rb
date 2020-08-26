@@ -1,7 +1,6 @@
 class Product < ApplicationRecord
   include Discard::Model
   include ProductPrice
-  include ToCSV
 
   # discard default scope
   default_scope -> { kept }

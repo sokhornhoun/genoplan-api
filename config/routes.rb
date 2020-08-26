@@ -33,7 +33,7 @@ Rails.application.routes.draw do
       # Admin
       namespace :admin do
         # Exports
-        scope '/exports', controller: :exports, defaults: { format: 'xlsx' } do
+        scope '/exports', controller: :exports, defaults: { format: 'csv' } do
           get :users
           get :products
           get :orders
