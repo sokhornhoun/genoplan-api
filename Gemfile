@@ -93,4 +93,6 @@ gem 'kaminari'
 # excel, csv
 gem 'caxlsx'
 gem 'caxlsx_rails'
+# enum helper
+gem 'enum_help'
 #################################

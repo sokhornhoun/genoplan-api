@@ -116,7 +116,9 @@ ActiveRecord::Schema.define(version: 2020_08_14_124338) do
   create_table "promotion_codes", options: "ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "code", limit: 32, null: false
+    t.integer "promotion_type", default: 1, null: false
     t.integer "value", default: 0, null: false
+    t.integer "count", default: 0, null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.index ["code"], name: "index_promotion_codes_on_code", unique: true

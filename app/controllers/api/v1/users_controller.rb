@@ -13,9 +13,11 @@ class Api::V1::UsersController < ApplicationController
     render_success_json('取得できました。', getSerialize(current_api_v1_user))
   end
 
-  # GET /user/promo_code
-  def promo_code
-    render_success_json('取得できました。', getSerialize(current_api_v1_user.latest_promo_code))
+  # GET /user/check_valid_promo_code
+  def check_valid_promo_code
+    promo_code = params[:code]
+    promo_code = PromotionCode.usable(current_api_v1_user.id).find_by(code: promo_code)
+    render_success_json('取得できました。', getSerialize(promo_code))
   end
 
   # GET /user/ship_address

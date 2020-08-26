@@ -32,17 +32,13 @@ module StripeOrderable
         if charge&.id.present?
           # stripe charge id
           order.charge_id = charge.id
-          # build award points transactions
+          # award points from promotion code
           if order.promotion_total > 0
-            promo_code = PromotionCode.usable(user).find_by!(code: order_info[:promo_code])
-            promo_code_owner = promo_code.user
-            if promo_code and promo_code_owner
-              # awarded_point = (points*ApplicationController::POINT_AWARD_RATE).ceil
-              # order.build_awarded_point_transactions(promo_code_owner.id, awarded_point)
-              # promo_code_owner.add_awarded_points(awarded_point)
-            end
+            promo_code = PromotionCode.usable(user.id).find_by!(code: order_info[:promo_code])
+            code_owner = promo_code&.user
+            awarded_points = code_owner&.add_awarded_points(promo_code)
+            order.build_awarded_point_transactions(code_owner&.id, awarded_points)
           end
-
           # finalize order
           order.paid!
           # send mail

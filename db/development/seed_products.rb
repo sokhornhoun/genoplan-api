@@ -6,7 +6,7 @@ product_count = 0
   attributes = {
     name: "#{restaurant.name} #{uid.number(digits: 5)}",
     description: restaurant.type,
-    price: Faker::Number.between(from: 5000, to: 20000),
+    price: 29800,
 
   }
   product = Product.find_or_initialize_by(name: attributes[:name])

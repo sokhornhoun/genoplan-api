@@ -12,12 +12,13 @@ module ProductPrice
       point_total = (points*ApplicationController::POINT_XCHANGE_RATE).ceil
       promotion_total = 0
       if promo_code.present?
-        promotion = PromotionCode.usable(user).find_by!(code: promo_code)
-        if promotion
-          promotion_total = promotion.value.to_i
+        promotion = PromotionCode.usable(user.id).find_by!(code: promo_code)
+        if promotion.promotion_type_fixed?
+          promotion_total = PromotionCode::PROMOTION_FIXED_AMOUNT
         end
       end
       sub_total_with_discount = (sub_total - point_total - promotion_total).ceil
+      sub_total_with_discount = 0 if sub_total_with_discount < 0
       tax_total = (sub_total_with_discount*ApplicationController::TAX_RATE).ceil
       {
         sub_total: sub_total,

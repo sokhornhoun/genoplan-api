@@ -40,11 +40,20 @@ RSpec.describe 'api/users', type: :request do
     end
   end
   # ログインユーザのプロモコードの取得
-  path '/api/v1/user/promo_code' do
-    get 'Get current user promo code' do
+  path '/api/v1/user/check_valid_promo_code' do
+    get 'Check valid promotion code' do
       tags 'User'
       consumes 'application/json'
       security [Access_token: [], Client: [], Uid: []]
+      parameter name: :users, in: :query, schema: {
+        type: :object,
+        properties: {
+          code: {
+            type: :string,
+            example: ['C123456',]
+          },
+        },
+      }
       response '200', 'Success' do xit end
       response '401', 'Access token is missing or invalid' do xit end
       response '500', 'Internal Server Error' do xit end

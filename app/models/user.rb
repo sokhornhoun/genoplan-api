@@ -85,11 +85,33 @@ class User < ApplicationRecord
     end
   end
 
-  # 
-  def add_awarded_points(awarded_point)
+  # 紹介ポイント付与
+  def add_awarded_points(promo_code)
+    points = 0
     self.with_lock do
-      self.increment!(:loyalty_points_balance, awarded_point)
+      # referred count increment
+      promo_code.increment!(:count)
+      # award points
+      cnt = self.get_referred_count
+      if cnt >= 1 and cnt < 10
+        points = 1000
+        self.referral_status = :copper
+      elsif cnt >= 10 and cnt < 99
+        points = 2000
+        self.referral_status = :platinum
+      elsif cnt >= 100
+        points = 3000
+        self.referral_status = :diamond
+      end
+      self.loyalty_points_balance += points
+      save!
     end
+    points
+  end
+
+  # get total referral count
+  def get_referred_count
+    promotion_codes.sum(:count)
   end
 
   # withdrawal

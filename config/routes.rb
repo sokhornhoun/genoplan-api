@@ -14,7 +14,7 @@ Rails.application.routes.draw do
       }
       # User
       get '/user', to: 'users#show'
-      get '/user/promo_code', to: 'users#promo_code'
+      get '/user/check_valid_promo_code', to: 'users#check_valid_promo_code'
       get '/user/bookmarked_ship_address', to: 'users#bookmarked_ship_address'
       get '/user/orders', to: 'users#orders'
       get '/users', to: 'users#index'

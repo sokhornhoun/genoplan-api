@@ -1,8 +1,13 @@
 class PromotionCode < ApplicationRecord
   include PromoCodeGenerator
 
-  PROMOTION_VALUE = 1000
-  PROMOTION_VALID_RANGE = 1.month
+  PROMOTION_VALID_RANGE = 1.week
+  PROMOTION_FIXED_AMOUNT = 10000
+
+  # payment gateway
+  enum promotion_type: {
+    fixed: 1,
+  }, _prefix: true
 
   # callbacks
   before_create :generate_unique_code
@@ -20,6 +25,5 @@ class PromotionCode < ApplicationRecord
 
   def generate_unique_code
     self.code ||= self.generate()
-    self.value = PROMOTION_VALUE
   end
 end
