@@ -2,6 +2,7 @@ class Order < ApplicationRecord
   include Discard::Model
   include StripeOrder
   include OrderNumberGenerator
+  include ToCSV
 
   # payment gateway
   enum payment_gateway: {

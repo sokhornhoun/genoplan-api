@@ -4,6 +4,7 @@ class User < ApplicationRecord
   include Discard::Model
   include PhoneNumber
   include StripeUser
+  include ToCSV
   rolify
 
   after_discard do
