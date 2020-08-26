@@ -5,7 +5,7 @@ class User < ApplicationRecord
   include PhoneNumber
   include StripeUser
   rolify :before_add => :before_add_method
-  
+
   after_discard do
     update_columns(discarded_at_unique: self.id)
   end
@@ -52,6 +52,11 @@ class User < ApplicationRecord
   # check role
   def isRole?(role)
     has_role? role
+  end
+
+  # get full name
+  def full_name
+    "#{last_name_kanji} #{first_name_kanji}"
   end
 
   # latest promotion code

@@ -10,4 +10,9 @@ class UserShipAddress < ApplicationRecord
   validates :prefecture, presence: true
   validates :city_town, presence: true
   validates :post_code, length: { is: 7 }, format: { with: /\A\d*\z/ }
+
+  # get formatted address
+  def formatted_address
+    "〒#{post_code} #{prefecture} #{city_town} #{address}"
+  end
 end
