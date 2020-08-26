@@ -29,7 +29,6 @@ class Api::V1::Admin::ExportsController < ApplicationController
 
       products.each do |product|
         csv << product_csv_attributes.map do |attr| 
-          product.send(attr).inspect
           ret = product.send(attr)
           ret = number_to_currency(ret) if attr == 'price'
 

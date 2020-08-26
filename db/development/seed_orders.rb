@@ -4,7 +4,6 @@ order_count = 0
   user = User.order('RAND()').first
   promo_code = nil
 
-
   order_items = []
   ship_address = {
     first_name_kanji: user.first_name_kanji,
