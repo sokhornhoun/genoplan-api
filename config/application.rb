@@ -43,6 +43,7 @@ module GenoplanApi
     config.i18n.load_path += Dir["#{Rails.root}/config/locales/models/*.yml"]
     config.action_controller.log_warning_on_csrf_failure = false
     config.active_storage.routes_prefix = '/img'
+    config.active_job.queue_adapter = :delayed_job
 
     # use rack attack
     config.middleware.use Rack::Attack

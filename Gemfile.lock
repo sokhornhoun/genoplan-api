@@ -102,6 +102,8 @@ GEM
     concurrent-ruby (1.1.7)
     crass (1.0.6)
     daemons (1.3.1)
+    delayed_cron_job (0.7.3)
+      delayed_job (>= 4.1)
     delayed_job (4.1.8)
       activesupport (>= 3.0, < 6.1)
     delayed_job_active_record (4.1.4)
@@ -303,6 +305,7 @@ DEPENDENCIES
   caxlsx
   caxlsx_rails
   daemons
+  delayed_cron_job
   delayed_job_active_record
   devise_token_auth
   discard (~> 1.2)

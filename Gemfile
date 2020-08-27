@@ -86,6 +86,7 @@ gem 'aws-sdk-sns', '~> 1.1'
 # delay job
 gem "delayed_job_active_record"
 gem "daemons"
+gem 'delayed_cron_job'
 # stripe sdk
 gem 'stripe'
 # paginator
