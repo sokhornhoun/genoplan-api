@@ -3,6 +3,8 @@ class Api::V1::UsersController < ApplicationController
 
   # GET /users
   def index
+    # check permission
+    authorize(User)
     roles = params[:roles]&.split(',')
     users = User.joins(:roles).with_roles(roles).group('users.id').page(params[:page]).per(15)
     render_success_json('取得できました。', getSerialize(users), resources_with_pagination(users))

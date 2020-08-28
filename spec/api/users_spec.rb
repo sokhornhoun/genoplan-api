@@ -30,7 +30,7 @@ RSpec.describe 'api/users', type: :request do
   end
   # ログインユーザ情報の取得
   path '/api/v1/user' do
-    get 'Get current user' do
+    get 'Get current user(ADMIN ONLY)' do
       tags 'User'
       consumes 'application/json'
       security [Access_token: [], Client: [], Uid: []]

@@ -60,8 +60,15 @@ class User < ApplicationRecord
   end
 
   # latest promotion code
-  def latest_promo_code
-    promotion_codes.last
+  def valid_promo_code
+    pc = promotion_codes.where(created_at: PromotionCode::PROMOTION_VALID_RANGE.ago..DateTime.now)
+                        .order(created_at: :asc).first
+    pc&.code if can_share_promo_code?
+  end
+
+  # can share promotion code?
+  def can_share_promo_code?
+    orders.only_paid.count > 0
   end
 
   # bookmarked ship address

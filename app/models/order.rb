@@ -28,6 +28,7 @@ class Order < ApplicationRecord
 
   # scope
   scope :recently_created, ->  { where(created_at: 15.minutes.ago..DateTime.now) }
+  scope :only_paid, ->  { where(payment_state: :paid) }
 
   # relations
   belongs_to :user

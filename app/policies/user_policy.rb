@@ -10,6 +10,10 @@ class UserPolicy < ApplicationPolicy
     end
   end
 
+  def index?
+    user.isRole?(:admin)
+  end
+
   def export?
     user.isRole?(:admin)
   end
