@@ -26,7 +26,7 @@ admin_count = 0
     admin.roles << admin_role
     admin.skip_confirmation!
     admin.save!
-    admin_count = i+1
+    admin_count += 1
   end
 end
 puts "     --->Seeded #{admin_count} Admin role Users!"
@@ -55,7 +55,7 @@ member_count = 0
     member.roles << member_role
     member.skip_confirmation!
     member.save!
-    member_count = i+1
+    member_count += 1
   end
 end
 puts "     --->Seeded #{member_count} Member role Users!"
@@ -84,7 +84,7 @@ merchant_count = 0
     merchant.roles << merchant_role
     merchant.skip_confirmation!
     merchant.save!
-    merchant_count = i+1
+    merchant_count += 1
   end
 end
 puts "     --->Seeded #{merchant_count} Merchant role Users!"

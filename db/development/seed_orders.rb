@@ -16,9 +16,9 @@ order_count = 0
   }
 
   # order items
-  Faker::Number.between(from: 1, to: 10).times do |i|
+  Faker::Number.between(from: 1, to: 1).times do |i|
     order_items << { 
-      id: Faker::Number.between(from: 1, to: 100),
+      id: Faker::Number.between(from: 1, to: 1),
       quantity: Faker::Number.between(from: 1, to: 10)
     }
   end
@@ -60,7 +60,7 @@ order_count = 0
     end
     order.set_ship_address_form_params(ship_address)
     order.paid!
-    order_count = i+1
+    order_count += 1
   end
 end
 puts "     --->Seeded #{order_count} Orders!"
