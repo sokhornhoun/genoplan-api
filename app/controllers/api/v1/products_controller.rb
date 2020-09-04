@@ -1,4 +1,5 @@
 class Api::V1::ProductsController < ApplicationController
+  skip_before_action :authenticate_api_v1_user!, :only => [:show]
   before_action :set_api_v1_product, only: [:show, :update, :destroy]
 
   # GET /api/v1/products
@@ -67,7 +68,7 @@ class Api::V1::ProductsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_api_v1_product
-      @api_v1_product = policy_scope(Product).find(params[:id])
+      @api_v1_product = Product.find(params[:id])
     end
 
     # Only allow a trusted parameter "white list" through.
