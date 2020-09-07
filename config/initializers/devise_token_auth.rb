@@ -24,7 +24,7 @@ DeviseTokenAuth.setup do |config|
   # time. In this case, each request in the batch will need to share the same
   # auth token. This setting determines how far apart the requests can be while
   # still using the same auth token.
-  config.batch_request_buffer_throttle = (Rails.env.development? ? 1.hour : 5.seconds)
+  config.batch_request_buffer_throttle = (Rails.env.development? ? 5.seconds : 5.seconds)
 
   # This route will be the prefix for all oauth2 redirect callbacks. For
   # example, using the default '/omniauth', the github oauth2 provider will
@@ -55,5 +55,5 @@ DeviseTokenAuth.setup do |config|
 
   config.send_confirmation_email = true
   config.default_confirm_success_url = ENV['FRONT_SITE_URL']
-  config.default_password_reset_url = ENV['FRONT_SITE_URL']
+  config.default_password_reset_url = "#{ENV['FRONT_SITE_URL']}/password/change"
 end
