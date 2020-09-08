@@ -50,6 +50,36 @@ RSpec.describe 'api/auth', type: :request do
       response '500', 'Internal Server Error' do xit end
     end
   end
+
+  # Pre-Check
+  path '/api/v1/auth/pre_check' do
+    post 'Check Sign up new account' do
+      tags 'Auth'
+      consumes 'application/json'
+      security []
+      parameter name: :user, in: :body, schema: {
+        type: :object,
+        properties: {
+          email: { type: :string },
+          password: { type: :string },
+          password_confirmation: { type: :string },
+          first_name_kanji: { type: :string },
+          last_name_kanji: { type: :string },
+          first_name_kana: { type: :string },
+          last_name_kana: { type: :string },
+          prefecture: { type: :string },
+          city_town: { type: :string },
+          address: { type: :string },
+          post_code: { type: :string },
+          phone: { type: :string },
+        },
+        required: ['email', 'password', 'password_confirmation', 'first_name_kanji', 'last_name_kanji', 'first_name_kana', 'last_name_kana', 'prefecture', 'city_town', 'post_code']
+      }
+      response '200', 'Success' do xit end
+      response '401', 'Access token is missing or invalid' do xit end
+      response '500', 'Internal Server Error' do xit end
+    end
+  end
   
   # Logout
   path '/api/v1/auth/sign_out' do

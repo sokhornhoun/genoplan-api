@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
   root to: 'welcome#index'
 
+  devise_for :users, :skip => [:registrations, :passwords, :sessions, :confirmations]
   namespace :api do
     namespace :v1 do
       mount_devise_token_auth_for 'User', at: 'auth', controllers: {
@@ -12,6 +13,11 @@ Rails.application.routes.draw do
         passwords: 'api/v1/auth/passwords',
         confirmations: 'api/v1/auth/confirmations',
       }
+
+      devise_scope :user do
+        post '/auth/pre_check', to: "auth/registrations#pre_check"
+      end
+      
       # User
       get '/user', to: 'users#show'
       get '/user/check_valid_promo_code', to: 'users#check_valid_promo_code'

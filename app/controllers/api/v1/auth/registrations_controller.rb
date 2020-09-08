@@ -1,5 +1,16 @@
 class Api::V1::Auth::RegistrationsController < DeviseTokenAuth::RegistrationsController
-  skip_before_action :authenticate_api_v1_user!, :only => [:new, :create]
+  skip_before_action :authenticate_api_v1_user!, :only => [:new, :create, :pre_check]
+  skip_after_action :update_auth_header, only: [:create, :destroy, :pre_check]
+
+  # POST /users/pre_auth
+  def pre_check
+    build_resource
+    if @resource.valid?
+      render_success_json('成功しました。')
+    else
+      render_unprocessable_request('エラーです。', @resource.errors)
+    end
+  end
 
   protected
 
