@@ -14,7 +14,9 @@ module ProductPrice
       if promo_code.present?
         promotion = PromotionCode.usable(user.id).find_by!(code: promo_code)
         if promotion.promotion_type_fixed?
-          promotion_total = PromotionCode::PROMOTION_FIXED_AMOUNT
+          items.each do |it|
+            promotion_total += PromotionCode::PROMOTION_FIXED_AMOUNT*it[:quantity].to_i
+          end
         end
       end
       sub_total_with_discount = (sub_total - point_total - promotion_total).ceil

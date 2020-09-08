@@ -60,21 +60,24 @@ class Order < ApplicationRecord
     self.user_ship_address = address
   end
 
-  def build_used_point_transactions(points)
-    point_trans_attributes = {
-      user_id: user_id,
-      loyalty_points: points
-    }
-    self.loyalty_point_transactions.build(point_trans_attributes)
+  def build_awarded_point_transactions(owner_id, points, awarded_type)
+    if points > 0
+      point_trans_attributes = {
+        user_id: owner_id,
+        loyalty_points: points,
+        awarded_type: awarded_type
+      }
+      self.loyalty_point_transactions.build(point_trans_attributes)
+    end
   end
 
-  def build_awarded_point_transactions(owner_id, points)
-    point_trans_attributes = {
-      user_id: owner_id,
-      loyalty_points: points,
-      is_awarded: true
-    }
-    self.loyalty_point_transactions.build(point_trans_attributes)
+  def get_buyer_awarded_points
+    points = 0
+    line_items.each do |item|
+      q = item.quantity - 1
+      points += q*1000
+    end
+    points
   end
 
   def paid!

@@ -46,6 +46,7 @@ RSpec.describe 'api/products', type: :request do
     get 'Product detail' do
       tags 'Products'
       consumes 'application/json'
+      security [Access_token: [], Client: [], Uid: []]
       parameter name: :id, in: :path, required: true, type: :integer, description: "The product ID."
       response '200', 'Success' do xit end
       response '401', 'Access token is missing or invalid' do xit end

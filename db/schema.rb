@@ -141,7 +141,7 @@ ActiveRecord::Schema.define(version: 2020_08_27_024723) do
     t.bigint "user_id", null: false
     t.bigint "order_id", null: false
     t.integer "loyalty_points", default: 0, null: false
-    t.boolean "is_awarded", default: false
+    t.integer "awarded_type", default: 1
     t.datetime "discarded_at"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false

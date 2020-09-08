@@ -35,7 +35,7 @@ module StripeOrder
       end
       # build used points transactions
       if order_info[:points] > 0
-        order.build_used_point_transactions(order_info[:points])
+        order.build_awarded_point_transactions(user.id, order_info[:points], :used)
       end
 
       order

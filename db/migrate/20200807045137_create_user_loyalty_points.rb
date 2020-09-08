@@ -4,7 +4,7 @@ class CreateUserLoyaltyPoints < ActiveRecord::Migration[6.0]
       t.belongs_to :user, foreign_key: true, null: false
       t.belongs_to :order, foreign_key: true, null: false
       t.integer :loyalty_points, default: 0, null: false
-      t.boolean :is_awarded, default: false
+      t.integer :awarded_type, default: 1
 
       t.datetime :discarded_at
       t.timestamps

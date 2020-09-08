@@ -2,7 +2,7 @@ class RenewPromoCodeJob < CronJob
   queue_as :default
 
   # At 22:00 everyday
-  self.cron_expression = '0 22 * * *'
+  self.cron_expression = '0 * * * *'
 
   def perform(*args)
     nearly_expire_date = PromotionCode::PROMOTION_VALID_RANGE.ago + 1.day

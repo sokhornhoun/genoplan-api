@@ -32,12 +32,15 @@ module StripeOrderable
         if charge&.id.present?
           # stripe charge id
           order.charge_id = charge.id
+          # buyer awarded points
+          buyer_awarded_points = order.get_buyer_awarded_points
+          order.build_awarded_point_transactions(user.id, buyer_awarded_points, :purchased)
           # award points from promotion code
           if order.promotion_total > 0
             promo_code = PromotionCode.usable(user.id).find_by!(code: order_info[:promo_code])
             code_owner = promo_code&.user
-            awarded_points = code_owner&.add_awarded_points(promo_code)
-            order.build_awarded_point_transactions(code_owner&.id, awarded_points)
+            promo_code_awarded_points = code_owner&.add_promo_code_awarded_points(promo_code)
+            order.build_awarded_point_transactions(code_owner&.id, promo_code_awarded_points, :promoted)
           end
           # finalize order
           order.paid!
@@ -45,6 +48,7 @@ module StripeOrderable
           # UserMailer.payment_completed(user).deliver_later
           # update user's point balance
           user.loyalty_points_balance -= points
+          user.loyalty_points_balance += buyer_awarded_points
         else
           raise 'エラーです'
         end

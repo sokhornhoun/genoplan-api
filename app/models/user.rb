@@ -66,6 +66,12 @@ class User < ApplicationRecord
     pc&.code if can_share_promo_code?
   end
 
+  def valid_promo_code_till
+    pc = promotion_codes.where(created_at: PromotionCode::PROMOTION_VALID_RANGE.ago..DateTime.now)
+                        .order(created_at: :asc).first
+    I18n.l((pc.created_at+PromotionCode::PROMOTION_VALID_RANGE), format: :Polite) if can_share_promo_code?
+  end
+
   # can share promotion code?
   def can_share_promo_code?
     orders.only_paid.count > 0
@@ -93,7 +99,7 @@ class User < ApplicationRecord
   end
 
   # 紹介ポイント付与
-  def add_awarded_points(promo_code)
+  def add_promo_code_awarded_points(promo_code)
     points = 0
     self.with_lock do
       # referred count increment
