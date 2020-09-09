@@ -68,6 +68,34 @@ class Api::V1::Admin::ExportsController < ApplicationController
     render_csv(csv_data, "Genoplan-orders#{Date.today.to_s}.csv")
   end
 
+  def sale
+    # check permission
+    authorize(Order, :export?)
+    orders = Order.all.includes(:user, :user_ship_address)
+    number_attributes = ['sub_total', 'promotion_total', 'point_total', 'tax_total', 'shipment_total', 'total']
+
+    csv_data = CSV.generate(headers: true) do |csv|
+      csv << order_csv_attributes.map { |attr| Order.human_attribute_name(attr) }
+
+      orders.each do |order|
+        csv << order_csv_attributes.map do |attr|
+          if attr == 'full_name'
+            ret = order.user.full_name
+          elsif attr == 'user_ship_address'
+            ret = order.user_ship_address.formatted_address
+          else
+            ret = order.send(attr)
+            ret = number_with_delimiter(ret) if number_attributes.include?(attr)
+          end
+
+          ret
+        end
+      end
+    end
+
+    render_csv(csv_data, "Genoplan-sale#{Date.today.to_s}.csv")
+  end
+
   private
 
     # Render CSV data
