@@ -37,9 +37,9 @@ RSpec.describe 'api/exports', type: :request do
     end
   end
 
-  # Export sale report
-  path '/api/v1/admin/exports/sale' do
-    get 'Download sale report as excel file (ADMIN ONLY)' do
+  # Export sales report
+  path '/api/v1/admin/exports/sales' do
+    get 'Download sales report as excel file (ADMIN ONLY)' do
       tags 'Exports'
       consumes 'application/json'
       security [Access_token: [], Client: [], Uid: []]

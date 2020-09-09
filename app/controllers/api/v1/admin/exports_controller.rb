@@ -68,7 +68,7 @@ class Api::V1::Admin::ExportsController < ApplicationController
     render_csv(csv_data, "Genoplan-orders#{Date.today.to_s}.csv")
   end
 
-  def sale
+  def sales
     # check permission
     authorize(Order, :export?)
     orders = Order.all.includes(:user, :user_ship_address)
@@ -93,7 +93,7 @@ class Api::V1::Admin::ExportsController < ApplicationController
       end
     end
 
-    render_csv(csv_data, "Genoplan-sale#{Date.today.to_s}.csv")
+    render_csv(csv_data, "Genoplan-sales#{Date.today.to_s}.csv")
   end
 
   private
