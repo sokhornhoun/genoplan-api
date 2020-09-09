@@ -69,7 +69,7 @@ class User < ApplicationRecord
   def valid_promo_code_till
     pc = promotion_codes.where(created_at: PromotionCode::PROMOTION_VALID_RANGE.ago..DateTime.now)
                         .order(created_at: :asc).first
-    I18n.l((pc.created_at+PromotionCode::PROMOTION_VALID_RANGE), format: :polite) if can_share_promo_code?
+    I18n.l((pc.created_at+PromotionCode::PROMOTION_VALID_RANGE), format: :polite) if (pc and can_share_promo_code?)
   end
 
   # can share promotion code?
