@@ -2,7 +2,7 @@ require 'swagger_helper'
 
 RSpec.describe 'api/users', type: :request do
   # ユーザリストの取得
-  path '/api/v1/users' do
+  path '/api/v1/users(ADMIN ONLY)' do
     get 'Get user list' do
       tags 'User'
       consumes 'application/json'
@@ -30,7 +30,7 @@ RSpec.describe 'api/users', type: :request do
   end
   # ログインユーザ情報の取得
   path '/api/v1/user' do
-    get 'Get current user(ADMIN ONLY)' do
+    get 'Get current user' do
       tags 'User'
       consumes 'application/json'
       security [Access_token: [], Client: [], Uid: []]

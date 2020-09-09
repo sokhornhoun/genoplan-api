@@ -25,4 +25,8 @@ class Api::V1::Auth::SessionsController < DeviseTokenAuth::SessionsController
   def render_create_error_bad_credentials
     render_bad_request(I18n.t('devise_token_auth.sessions.bad_credentials'))
   end
+
+  def render_create_error_not_confirmed
+    render_bad_request(I18n.t('devise_token_auth.sessions.not_confirmed', email: @resource.email))
+  end
 end
