@@ -22,7 +22,7 @@ class PromotionCode < ApplicationRecord
   scope :usable, ->(user_id) { where.not(user_id: user_id).where(created_at: PROMOTION_VALID_RANGE.ago..DateTime.now) }
 
   def expired?(date)
-    created_at <= date
+    created_at.change({ min: 0 }) <= date
   end
 
   private
