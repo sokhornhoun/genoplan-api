@@ -43,6 +43,7 @@ Rails.application.routes.draw do
           get :users
           get :products
           get :orders
+          get :sales
         end
       end
       # END Admin

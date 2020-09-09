@@ -36,4 +36,16 @@ RSpec.describe 'api/exports', type: :request do
       response '500', 'Internal Server Error' do xit end
     end
   end
+
+  # Export sales report
+  path '/api/v1/admin/exports/sales' do
+    get 'Download sales report as excel file (ADMIN ONLY)' do
+      tags 'Exports'
+      consumes 'application/json'
+      security [Access_token: [], Client: [], Uid: []]
+      response '200', 'Success' do xit end
+      response '401', 'Access token is missing or invalid' do xit end
+      response '500', 'Internal Server Error' do xit end
+    end
+  end
 end
