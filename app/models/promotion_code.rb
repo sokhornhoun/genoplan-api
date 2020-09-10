@@ -2,6 +2,7 @@ class PromotionCode < ApplicationRecord
   include PromoCodeGenerator
 
   PROMOTION_VALID_RANGE = 24.hours
+  PROMOTION_REMOVE_RANGE = 3.days
   PROMOTION_FIXED_AMOUNT = 10000
 
   # payment gateway
