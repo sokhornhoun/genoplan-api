@@ -8,4 +8,10 @@ class WelcomeController < ApplicationController
     )
     render json: html
   end
+
+  protected
+
+  def skip_authenticate_user
+    true
+  end
 end

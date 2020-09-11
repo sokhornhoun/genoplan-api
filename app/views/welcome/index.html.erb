@@ -66,13 +66,14 @@
 
       <hr />
       <p class="version">
+        <strong>Rails environment:</strong> <%= Rails.env.upcase %><br />
         <strong>Rails version:</strong> <%= Rails.version %><br />
         <strong>Ruby version:</strong> <%= RUBY_DESCRIPTION %><br />
 
         <strong>Database adapter:</strong> <%= ActiveRecord::Base.connection_config[:adapter] %><br />
         <strong>Database charset:</strong> <%= ActiveRecord::Base.connection_config[:charset] %><br />
         <strong>Database encoding:</strong> <%= ActiveRecord::Base.connection_config[:encoding] %><br />
-        <strong>Database :collation:</strong> <%= ActiveRecord::Base.connection_config[:collation] %><br />
+        <strong>Database collation:</strong> <%= ActiveRecord::Base.connection_config[:collation] %><br />
         <strong>Current database:</strong> <%= ActiveRecord::Base.connection.current_database %>
       </p>
     <% end %>

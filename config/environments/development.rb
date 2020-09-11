@@ -10,7 +10,9 @@ Rails.application.configure do
   config.eager_load = false
 
   # Show full error reports.
-  config.consider_all_requests_local = true
+  # config.consider_all_requests_local = true
+  # this config for errors_controller
+  config.consider_all_requests_local = false
 
   # Enable/disable caching. By default caching is disabled.
   # Run rails dev:cache to toggle caching.
@@ -50,5 +52,25 @@ Rails.application.configure do
   # routes, locales, etc. This feature depends on the listen gem.
   config.file_watcher = ActiveSupport::EventedFileUpdateChecker
 
-  config.logger = Logger.new("log/development.log", 1, 20 * 1024 * 1024)
+  config.logger = Logger.new("log/development.log", 2, 50 * 1024 * 1024)
+
+  config.action_mailer.delivery_method = (ENV.fetch('MAIL_DELIVERY_METHOD') { 'smtp' }).to_sym
+  config.action_mailer.default_url_options = { host: ENV['SITE_DOMAIN'] }
+  config.action_mailer.smtp_settings = {
+    address: ENV['SMTP_ADDRESS'],
+    port: ENV['SMTP_PORT'],
+    domain: ENV['SITE_DOMAIN'],
+    user_name: ENV['SMTP_USERNAME'],
+    password: ENV['SMTP_PASSWORD'],
+    authentication: :login,
+    enable_starttls_auto: true
+  }
+
+  config.aws_sns_client = Aws::SNS::Client.new(
+    access_key_id: ENV['AWS_SNS_ACCESS_KEY_ID'],
+    secret_access_key: ENV['AWS_SNS_SECRET_ACCESS_KEY'],
+    region: "ap-southeast-1"
+  )
+  config.phone_available_countries = [:jp, :kh]
+  config.hosts << /[a-z0-9]+\.ngrok\.io/
 end

@@ -1,0 +1,13 @@
+ja:
+  activerecord:
+    models:
+      product: 商品
+    attributes:
+      product:
+        name: 商品名
+        description: 解説
+        price: 値段
+        promotionable: 紹介可
+        point_usable: ポイント可
+        created_at: レコード作成日時
+        updated_at: レコード更新日時

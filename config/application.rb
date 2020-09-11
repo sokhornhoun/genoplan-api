@@ -13,7 +13,7 @@ require "action_text/engine"
 require "action_view/railtie"
 require "action_cable/engine"
 # require "sprockets/railtie"
-require "rails/test_unit/railtie"
+# require "rails/test_unit/railtie"
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
@@ -34,5 +34,25 @@ module GenoplanApi
     # Middleware like session, flash, cookies can be added back manually.
     # Skip views, helpers and assets when generating a new resource.
     config.api_only = true
+
+    # for genoplan
+    config.time_zone = 'Asia/Tokyo'
+    config.active_record.default_timezone = :local
+    config.i18n.default_locale = :ja
+    config.i18n.available_locales = [:ja]
+    config.i18n.load_path += Dir["#{Rails.root}/config/locales/models/*.yml"]
+    config.action_controller.log_warning_on_csrf_failure = false
+    config.active_storage.routes_prefix = '/img'
+    config.active_job.queue_adapter = :delayed_job
+
+    # use rack attack
+    config.middleware.use Rack::Attack
+    # allow cross origin resource sharing(CORS) for APIs request
+    config.middleware.insert_before 0, Rack::Cors do
+      allow do
+        origins '*'
+        resource '/api/v1/*', :headers => :any, :methods => [:get, :post, :put, :patch, :delete, :options], expose: ['access-token', 'client', 'uid', 'expiry']
+      end
+    end
   end
 end

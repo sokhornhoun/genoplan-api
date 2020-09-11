@@ -1,0 +1,15 @@
+<%= "#{@resource.last_name_kanji} #{@resource.first_name_kanji}" %> 様
+
+ジェノプランへのログイン用メールアドレスとしてこのメールアドレスが指定されました。
+このメールアドレスがお客様のものでお間違いなければ、下記のリンクをクリックしてください。
+
+このメールアドレスを認証する
+<%= confirmation_url(@resource, {confirmation_token: @token, config: message['client-config'].to_s, redirect_url: message['redirect-url']}).html_safe %>
+
+もし、このリクエストがお客様ご本人によるものでない場合はこのメールを破棄してください。
+確認が行われない限りジェノプランへのユーザー登録は完了しません。
+
+ご不明な点がございましたら下記アドレスにお問い合わせください。
+<%= ENV['SITE_SUPPORT_MAIL'] %>
+
+<%= render partial: 'shared/mail_footer' %>

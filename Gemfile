@@ -56,9 +56,13 @@ group :test do
   gem 'rspec-rails'
   gem 'rswag-specs'
 end
-# Erd
 group :development do
+  # Erd
   gem 'rails-erd'
+  # Faker
+  gem 'faker'
+  # Japanese name
+  gem 'gimei'
 end
 # json serializers
 gem 'active_model_serializers'
@@ -70,4 +74,26 @@ gem 'pundit'
 gem 'rolify'
 # soft delete
 gem 'discard', '~> 1.2'
+#  Google's libphonenumber phone number validation
+gem 'telephone_number'
+# sendgrid
+gem 'sendgrid-ruby'
+# image processor
+gem "mini_magick"
+# aws sdk core
+gem "aws-sdk-rails"
+gem 'aws-sdk-sns', '~> 1.1'
+# delay job
+gem "delayed_job_active_record"
+gem "daemons"
+gem 'delayed_cron_job'
+# stripe sdk
+gem 'stripe'
+# paginator
+gem 'kaminari'
+# excel, csv
+gem 'caxlsx'
+gem 'caxlsx_rails'
+# enum helper
+gem 'enum_help'
 #################################

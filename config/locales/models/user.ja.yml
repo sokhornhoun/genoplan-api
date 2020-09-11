@@ -1,0 +1,23 @@
+ja:
+  activerecord:
+    models:
+      user: ユーザ
+    attributes:
+      user:
+        id: ID
+        uid: ユニックID
+        first_name_kanji: 名(漢字)
+        last_name_kanji: 姓(漢字)
+        first_name_kana: 名(カナ)
+        last_name_kana: 姓(カナ)
+        prefecture: 都道府県
+        city_town: 地区町村
+        address: 番地・建物名・部屋番号
+        post_code: 郵便番号
+        password: パスワード
+        password_confirmation: パスワード(確認用)
+        email: メールアドレス
+        image: 画像
+        phone: 電話番号
+        created_at: レコード作成日時
+        updated_at: レコード更新日時

@@ -1,0 +1,29 @@
+ja:
+  activerecord:
+    models:
+      order: 注文
+    attributes:
+      order:
+        number: 注文番号
+        email: 連絡先
+        sub_total: 合計
+        promotion_total: 紹介者コード割引
+        point_total: ポイント割引
+        tax_total: 消費税
+        shipment_total: 送料
+        total: 総計
+        payment_state:
+        shipment_type: 配送タイプ
+        shipment_state: 配送ステータス
+        token: 決済トークン
+        charge_id: チャージID
+        customer_id: 顧客ID
+        payment_gateway: 決済代行
+        error_message: エラー
+        user_id: ユーザーID
+        user: ユーザー
+        user_ship_address_id: 配送先ID
+        user_ship_address: 配送先
+        completed_at: 決済完了日
+        created_at: レコード作成日時
+        updated_at: レコード更新日時

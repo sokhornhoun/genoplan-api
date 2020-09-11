@@ -14,10 +14,8 @@ services:
     build:
       context: .
       dockerfile: ./docker/Dockerfile.dev
-    command: >
-      bash -c "rm -f ./tmp/pids/server.pid
-      && rails s -p 3000 -b 0.0.0.0"
     container_name: genoplan_api
+    restart: always
     depends_on:
       - db
       - db-test
@@ -28,16 +26,35 @@ services:
       NODE_ENV: development
       RAILS_MAX_THREADS: 5
       WEB_CONCURRENCY: 1
+      PORT: 81
       TZ: Asia/Tokyo
     volumes:
       - .:/genoplan_api
+      - ./tmp/sockets:/genoplan_api/tmp/sockets
+    expose:
+      - 81
+
+  nginx:
+    build:
+      context: .
+      dockerfile: ./docker/nginx/Dockerfile
+    container_name: genoplan_nginx
+    restart: always
     ports:
-      - 3000:3000
+      - '81:81'
+    depends_on:
+      - api
+    volumes:
+      - ./public:/app/public
+      - ./tmp/sockets:/genoplan_api/tmp/sockets
+    environment:
+      TZ: Asia/Tokyo
 
   db:
     image: mysql:8.0.21
-    command: --default-authentication-plugin=mysql_native_password # ユーザーの認証方式変更
+    command: --collation-server=utf8mb4_general_ci --default-authentication-plugin=mysql_native_password # ユーザーの認証方式変更
     container_name: genoplan_db
+    restart: always
     volumes:
       - ./tmp/db/mysql_data:/var/lib/mysql
     environment:
@@ -49,8 +66,9 @@ services:
   
   db-test:
     image: mysql:8.0.21
-    command: --default-authentication-plugin=mysql_native_password # ユーザーの認証方式変更
+    command: --collation-server=utf8mb4_general_ci --default-authentication-plugin=mysql_native_password # ユーザーの認証方式変更
     container_name: genoplan_db_test
+    restart: always
     volumes:
       - ./tmp/db/mysql_test_data:/var/lib/mysql
     environment:
