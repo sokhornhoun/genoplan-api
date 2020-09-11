@@ -87,6 +87,10 @@ class User < ApplicationRecord
     points >= 0 && points <= loyalty_points_balance
   end
 
+  def is_usable_point_unit?(points)
+    (points%UserLoyaltyPoint::USABLE_UNIT_AMOUNT == 0)
+  end
+
   # upgrade to merchant
   def upgrade_to_merchant
     self.with_lock do

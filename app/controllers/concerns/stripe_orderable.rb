@@ -16,6 +16,7 @@ module StripeOrderable
         # check user's sufficient points
         points =  (order_info[:points]).to_i.abs
         raise 'エラーです' unless user.has_sufficient_loyalty_points?(points)
+        raise 'エラーです' unless user.is_usable_point_unit?(points)
         # create new order
         order = Order.new_stripe_order(user, order_info, customer_id, token)
 

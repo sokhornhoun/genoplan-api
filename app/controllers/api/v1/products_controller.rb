@@ -55,6 +55,10 @@ class Api::V1::ProductsController < ApplicationController
       render_unprocessable_request('ポイントが足りません。') and return
     end
 
+    if !current_api_v1_user.is_usable_point_unit?(points)
+      render_unprocessable_request("ポイントは#{UserLoyaltyPoint::USABLE_UNIT_AMOUNT}単位で入力してください。") and return
+    end
+
     total_price_details = Product.get_total_price_details(
                             user: current_api_v1_user,
                             items: params[:items],

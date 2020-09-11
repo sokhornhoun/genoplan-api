@@ -27,6 +27,7 @@ Rails.application.routes.draw do
       # Stripe
       scope "/stripe_fb3e931bd9e7a84354fb", controller: :stripe do
         post :execute_payment
+        post :execute_without_payment
       end
       
       resources :products do

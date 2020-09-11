@@ -4,7 +4,7 @@ module StripeUser
   included do
     # retrieve stripe customer id
     def retrieve_stripe_customer_id_from_token(token)
-      customer = stripe_customer_id.present? ? Stripe::Customer.retrieve(stripe_customer_id) : nil
+      customer = stripe_customer_id.present? ? (Stripe::Customer.retrieve(stripe_customer_id) rescue nil) : nil
       if !customer or customer['deleted']
         customer = Stripe::Customer.create(
           description: 'Genoplan',

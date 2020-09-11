@@ -19,7 +19,11 @@ class Api::V1::UsersController < ApplicationController
   def check_valid_promo_code
     promo_code = params[:code]
     promo_code = PromotionCode.usable(current_api_v1_user.id).find_by(code: promo_code)
-    render_success_json('取得できました。', getSerialize(promo_code))
+    if promo_code
+      render_success_json('取得できました。', getSerialize(promo_code))
+    else
+      render_bad_request('無効な紹介者コードです。')
+    end
   end
 
   # GET /user/ship_address

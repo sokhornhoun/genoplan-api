@@ -5,6 +5,7 @@ class Order < ApplicationRecord
 
   # payment gateway
   enum payment_gateway: {
+    none: 0,  # none
     stripe: 1,  # stripe
   }, _prefix: true
 
@@ -37,7 +38,7 @@ class Order < ApplicationRecord
   has_many :loyalty_point_transactions, class_name: 'UserLoyaltyPoint', dependent: :destroy
 
   # validations
-  validates :token, presence: true
+  validates :payment_gateway, presence: true
   validates :number, presence: true, uniqueness: {case_sensitive: false}, length: {maximum: 32}
   validates :sub_total, numericality: {greater_than_or_equal_to: 0}, format: { with: /\A\d{1,10}(\.\d{0,2})*\z/ }
   validates :promotion_total, numericality: {greater_than_or_equal_to: 0}, format: { with: /\A\d{1,10}(\.\d{0,2})*\z/ }

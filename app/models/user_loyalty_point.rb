@@ -1,5 +1,6 @@
 class UserLoyaltyPoint < ApplicationRecord
   include Discard::Model
+  USABLE_UNIT_AMOUNT = 1
 
   # payment gateway
   enum awarded_type: {
