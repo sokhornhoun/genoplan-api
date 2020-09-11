@@ -12,7 +12,7 @@ class RenewPromoCodeJob < CronJob
       if !promo_code
         renew_promo_code = user.promotion_codes.build
         renew_promo_code.save
-      else promo_code.expired?(nearly_expire_date)
+      elsif promo_code.expired?(nearly_expire_date)
         renew_promo_code = user.promotion_codes.build
         renew_promo_code.save
       end
