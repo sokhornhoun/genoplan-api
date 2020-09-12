@@ -43,6 +43,12 @@ services:
       - '81:81'
     depends_on:
       - api
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '100k'
+        max-file: '3'
+
     volumes:
       - ./public:/app/public
       - ./tmp/sockets:/genoplan_api/tmp/sockets

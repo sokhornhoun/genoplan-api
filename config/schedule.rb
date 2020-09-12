@@ -22,12 +22,12 @@
 require File.expand_path(File.dirname(__FILE__) + "/environment")
 ENV.each { |k, v| env(k, v) }
 set :environment, Rails.env.to_sym
-set :output, error: "#{Rails.root}/log/whenever_error.log", standard: "#{Rails.root}/log/whenever.log"
+set :output, error: 'log/crontab_error.log', standard: 'log/crontab.log'
 
 # custom job type to control delayed_job
 job_type :minitor_delayed_job, 'cd :path;RAILS_ENV=:environment bin/delayed_job ":task"'
 
 # delayed job start on boot
-every 2.minutes do
+every 5.minutes do
   minitor_delayed_job "start"
 end
