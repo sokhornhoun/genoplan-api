@@ -44,10 +44,10 @@ class User < ApplicationRecord
 
   # relations
   has_one_attached :image, dependent: :purge_later
-  has_many :ship_addresses, class_name: 'UserShipAddress', dependent: :destroy
   has_many :orders, dependent: :destroy
   has_many :promotion_codes, dependent: :destroy
   has_many :loyalty_point_transactions, class_name: 'UserLoyaltyPoint', dependent: :destroy
+  has_many :ship_addresses, class_name: 'UserShipAddress', dependent: :destroy
 
   # check role
   def isRole?(role)
