@@ -59,6 +59,16 @@ class User < ApplicationRecord
     "#{last_name_kanji} #{first_name_kanji}"
   end
 
+  # get full name kana
+  def full_name_kana
+    "#{last_name_kana} #{first_name_kana}"
+  end
+
+  # get formatted address
+  def formatted_address
+    "〒#{post_code} #{prefecture} #{city_town} #{address}"
+  end
+
   # latest promotion code
   def valid_promo_code
     pc = promotion_codes.where(created_at: PromotionCode::PROMOTION_VALID_RANGE.ago..DateTime.now)
