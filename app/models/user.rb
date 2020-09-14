@@ -37,7 +37,7 @@ class User < ApplicationRecord
   validates :last_name_kana, presence: true, length: { maximum: 16 }
   validates :prefecture, presence: true
   validates :city_town, presence: true
-  validates :post_code, length: { is: 7 }, format: { with: /\A\d*\z/ }
+  validates :post_code, length: { is: 8 }, format: { with: /\A[0-9]{3}-[0-9]{4}\z/ }
   validates :loyalty_points_balance, numericality: {only_integer: true, greater_than_or_equal_to: 0}
   validates :image, attached: false, content_type: ['image/png', 'image/jpg', 'image/jpeg'], size: {less_than: 2.megabytes}
   validate :check_valid_phone_number
