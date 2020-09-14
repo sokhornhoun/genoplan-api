@@ -2,6 +2,6 @@ ja:
   enums:
     user:
       referral_status:
-        copper: 銅
+        copper: ブロンズ
         platinum: プラチナ
         diamond: ダイヤ
