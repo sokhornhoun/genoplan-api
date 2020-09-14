@@ -154,7 +154,7 @@ ActiveRecord::Schema.define(version: 2020_08_27_024723) do
     t.bigint "user_id", null: false
     t.string "first_name_kanji", limit: 32, null: false
     t.string "last_name_kanji", limit: 32, null: false
-    t.string "post_code", limit: 7, null: false
+    t.string "post_code", limit: 8, null: false
     t.string "prefecture", null: false
     t.string "city_town", null: false
     t.string "address", default: "", null: false
@@ -189,7 +189,7 @@ ActiveRecord::Schema.define(version: 2020_08_27_024723) do
     t.string "last_name_kanji", limit: 32, null: false
     t.string "first_name_kana", limit: 32, null: false
     t.string "last_name_kana", limit: 32, null: false
-    t.string "post_code", limit: 7, null: false
+    t.string "post_code", limit: 8, null: false
     t.string "prefecture", null: false
     t.string "city_town", null: false
     t.string "address", default: "", null: false
