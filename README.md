@@ -123,7 +123,8 @@ Make sure Cron is installed and running.
 This project is using [whenever gem](https://github.com/javan/whenever) to monitor [Delayed_job](https://github.com/collectiveidea/delayed_job) process.
 Run command `bundle exec whenever --update-crontab` to register scheduled jobs to cron.
 
-There are 2 delayed jobs will be scheduled in this project.
+There are 2 delayed jobs will be scheduled in this project. 
+
 - RenewPromoCodeJob '0 * * * *'
 - RemovePromoCodeJob '0 22 * * *'
 
