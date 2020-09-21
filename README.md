@@ -5,6 +5,7 @@ application up and running.
 
 #### __Updates__
 - 2020/08/04 Project started
+- 2020/09/15 Deployed Staging Server
 
 ---
 ### __System Requirement__
@@ -22,9 +23,9 @@ application up and running.
 ---
 ### __Server Environments__
   - __Development Server__
-    - URL : [http://localhost:3000](`http://localhost:3000`)
+    - URL : [https://genoplan.mango-byte.com/](`https://genoplan.mango-byte.com/`)
   - __Staging Server__
-    - URL : `xxx.xxx.xxx.xxx`
+    - URL : [http://54.255.9.53/](`http://54.255.9.53/`)
   - __Production Server__
     - URL : `xxx.xxx.xxx.xxx`
 
@@ -43,7 +44,7 @@ application up and running.
     `.env.local` files are for local environment.  
 
   __Docker__  
-    There are several ways to deploy SFP projects but we recommend using __Docker__ and __Docker Compose__.  
+    There are several ways to deploy Rails projects but we recommend using __Docker__ and __Docker Compose__.  
     Go to [Docker](https://docs.docker.com/install/) for docker installation.  
     Go to [Docker Compose](https://docs.docker.com/compose/install/) for docker compose installation.  
 
@@ -52,6 +53,9 @@ application up and running.
     Take a look at [Puma](https://github.com/puma/puma) for more details.
     if you want to use <b>Nginx</b>,
     Please take a look at [Nginx](https://github.com/puma/puma/blob/master/docs/nginx.md) for more details.  
+
+  __SSL__  
+    There are several ways to setup SSL, in this project we are using [Let'sEncrypt](https://letsencrypt.org/)
 
 ---
 ### __Docker commands__
@@ -111,6 +115,24 @@ docker-compose -f docker-compose.stage.yml up -d
 docker-compose -f docker-compose.dev.yml up -d
 # __for local__
 docker-compose -f docker-compose.local.yml up -d
+```
+
+---
+### __DELAYED・CRON JOBS__
+Make sure Cron is installed and running.
+This project is using [whenever gem](https://github.com/javan/whenever) to monitor [Delayed_job](https://github.com/collectiveidea/delayed_job) process.
+Run command `bundle exec whenever --update-crontab` to register scheduled jobs to cron.
+
+There are 2 delayed jobs will be scheduled in this project.
+- RenewPromoCodeJob '0 * * * *'
+- RemovePromoCodeJob '0 22 * * *'
+
+
+```ruby
+##### Generate swagger.yml #####
+
+# __for development or test ONLY__
+docker-compose -f docker-compose.local.yml run --rm api rails rswag RAILS_ENV=test
 ```
 
 ---
