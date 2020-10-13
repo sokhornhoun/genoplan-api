@@ -37,17 +37,17 @@ class User < ApplicationRecord
   validates :last_name_kana, presence: true, length: { maximum: 16 }
   validates :prefecture, presence: true
   validates :city_town, presence: true
-  validates :post_code, length: { is: 7 }, format: { with: /\A\d*\z/ }
+  validates :post_code, length: { is: 8 }, format: { with: /\A[0-9]{3}-[0-9]{4}\z/ }
   validates :loyalty_points_balance, numericality: {only_integer: true, greater_than_or_equal_to: 0}
   validates :image, attached: false, content_type: ['image/png', 'image/jpg', 'image/jpeg'], size: {less_than: 2.megabytes}
   validate :check_valid_phone_number
 
   # relations
   has_one_attached :image, dependent: :purge_later
-  has_many :ship_addresses, class_name: 'UserShipAddress', dependent: :destroy
   has_many :orders, dependent: :destroy
   has_many :promotion_codes, dependent: :destroy
   has_many :loyalty_point_transactions, class_name: 'UserLoyaltyPoint', dependent: :destroy
+  has_many :ship_addresses, class_name: 'UserShipAddress', dependent: :destroy
 
   # check role
   def isRole?(role)
@@ -57,6 +57,16 @@ class User < ApplicationRecord
   # get full name
   def full_name
     "#{last_name_kanji} #{first_name_kanji}"
+  end
+
+  # get full name kana
+  def full_name_kana
+    "#{last_name_kana} #{first_name_kana}"
+  end
+
+  # get formatted address
+  def formatted_address
+    "〒#{post_code} #{prefecture} #{city_town} #{address}"
   end
 
   # latest promotion code

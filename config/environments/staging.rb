@@ -104,4 +104,19 @@ Rails.application.configure do
   # config.active_record.database_resolver_context = ActiveRecord::Middleware::DatabaseSelector::Resolver::Session
 
   config.logger = Logger.new("log/staging.log", 7, 100 * 1024 * 1024)
+
+  config.action_mailer.delivery_method = (ENV.fetch('MAIL_DELIVERY_METHOD') { 'smtp' }).to_sym
+  config.action_mailer.default_url_options = { host: ENV['SITE_DOMAIN'] }
+  config.action_mailer.smtp_settings = {
+    address: ENV['SMTP_ADDRESS'],
+    port: ENV['SMTP_PORT'],
+    domain: ENV['SITE_DOMAIN'],
+    user_name: ENV['SMTP_USERNAME'],
+    password: ENV['SMTP_PASSWORD'],
+    authentication: :login,
+    enable_starttls_auto: true
+  }
+  config.phone_available_countries = [:jp]
+  config.hosts << ENV['SITE_DOMAIN']
+  config.hosts << ENV['FRONT_SITE_DOMAIN']
 end

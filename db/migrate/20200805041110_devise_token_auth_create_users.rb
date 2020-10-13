@@ -42,7 +42,7 @@ class DeviseTokenAuthCreateUsers < ActiveRecord::Migration[6.0]
       t.string :first_name_kana, null: false, limit: 32
       t.string :last_name_kana, null: false, limit: 32
       # Address info
-      t.string :post_code, null: false, limit: 7
+      t.string :post_code, null: false, limit: 8
       t.string :prefecture, null: false
       t.string :city_town, null: false
       t.string :address, default: '', null: false  
