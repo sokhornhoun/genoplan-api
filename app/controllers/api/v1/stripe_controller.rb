@@ -40,7 +40,7 @@ class Api::V1::StripeController < ApplicationController
       # finalize order
       order.paid!
       # send mail
-      # UserMailer.payment_completed(user).deliver_later
+      ReportToAdminMailer.payment_completed(user).deliver_later
       # update user's point balance
       user.loyalty_points_balance -= points
       user.loyalty_points_balance += buyer_awarded_points
