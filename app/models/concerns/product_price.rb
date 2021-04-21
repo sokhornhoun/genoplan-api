@@ -9,7 +9,7 @@ module ProductPrice
         sub_total += item.get_price(it[:quantity].to_i) if item
       end
       sub_total = sub_total.to_i
-      point_total = (points*ApplicationController::POINT_XCHANGE_RATE).ceil
+      point_total = (points*ApplicationController::POINT_XCHANGE_RATE).round(half: :down)
       promotion_total = 0
       if promo_code.present?
         promotion = PromotionCode.usable(user.id).find_by!(code: promo_code)
@@ -19,15 +19,15 @@ module ProductPrice
           end
         end
       end
-      sub_total_with_discount = (sub_total - point_total - promotion_total).ceil
+      sub_total_with_discount = (sub_total - point_total - promotion_total).round(half: :down)
       sub_total_with_discount = 0 if sub_total_with_discount < 0
-      tax_total = (sub_total_with_discount*ApplicationController::TAX_RATE).ceil
+      tax_total = ((sub_total_with_discount/(1+ApplicationController::TAX_RATE))*ApplicationController::TAX_RATE).round(half: :down)
       {
         sub_total: sub_total,
         point_total: point_total,
         promotion_total: promotion_total,
         tax_total: tax_total,
-        total: sub_total_with_discount+tax_total
+        total: sub_total_with_discount
       }
     end
   end
