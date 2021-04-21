@@ -9,7 +9,7 @@ class Mail::SendGrid
 
   def deliver!(mail)
     from = SendGrid::Email.new(email: mail.from.first)
-    to = SendGrid::Email.new(email: mail.to.first)
+    # to = SendGrid::Email.new(email: mail.to.first)
     subject = mail.subject
     contents = [
       SendGrid::Content.new(type: 'text/plain', value: mail.text_part.body.raw_source),
@@ -20,7 +20,10 @@ class Mail::SendGrid
     sg_mail.from = from
     sg_mail.subject = subject
     personalization = SendGrid::Personalization.new
-    personalization.add_to(to)
+    mail.to.each do |addr|
+      personalization.add_to(SendGrid::Email.new(email: addr))
+    end
+    
     sg_mail.add_personalization(personalization)
     sg_mail.add_content(contents.first)
     sg_mail.add_content(contents.second)
