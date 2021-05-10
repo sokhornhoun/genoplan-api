@@ -56,9 +56,9 @@ class Api::V1::Admin::ExportsController < ApplicationController
           elsif attr == 'user_ship_address'
             ret = order.user_ship_address.formatted_address
           elsif attr == 'created_at'
-            ret = I18n.l order.created_at, format: :long
+            ret = I18n.l order.created_at, format: :long, default: '-'
           elsif attr == 'completed_at'
-            ret = I18n.l order.completed_at, format: :long
+            ret = I18n.l order.completed_at, format: :long, default: '-'
           else
             ret = order.send(attr)
             ret = number_with_delimiter(ret.to_i) if number_attributes.include?(attr)
@@ -84,6 +84,7 @@ class Api::V1::Admin::ExportsController < ApplicationController
         SUM(orders.total) as total
       FROM orders
       INNER JOIN users ON orders.user_id = users.id
+      WHERE completed_at IS NOT NULL
       GROUP BY month, userid, username
       ORDER BY month ASC
     ")
