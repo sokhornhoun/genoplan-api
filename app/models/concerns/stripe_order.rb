@@ -23,6 +23,7 @@ module StripeOrder
       order.point_total = total_price_details[:point_total]
       order.tax_total = total_price_details[:tax_total]
       order.total = total_price_details[:total]
+      order.quantity = total_price_details[:quantity]
       # product line items
       order_info[:items].each do |item|
         product = Product.find(item[:id])

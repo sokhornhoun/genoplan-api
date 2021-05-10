@@ -4,9 +4,13 @@ module ProductPrice
   included do
     def self.get_total_price_details(user:, items:, promo_code:, points:)
       sub_total = 0
+      quantity = 0
       items.each do |it|
         item = Product.find(it[:id].to_i)
-        sub_total += item.get_price(it[:quantity].to_i) if item
+        if item
+          sub_total += item.get_price(it[:quantity].to_i)
+          quantity += it[:quantity].to_i
+        end
       end
       sub_total = sub_total.to_i
       point_total = (points*ApplicationController::POINT_XCHANGE_RATE).round(half: :down)
@@ -27,7 +31,8 @@ module ProductPrice
         point_total: point_total,
         promotion_total: promotion_total,
         tax_total: tax_total,
-        total: sub_total_with_discount
+        total: sub_total_with_discount,
+        quantity: quantity,
       }
     end
   end

@@ -19,5 +19,6 @@ ja:
         email: メールアドレス
         image: 画像
         phone: 電話番号
+        loyalty_points_balance: 紹介獲得ポイント
         created_at: レコード作成日時
         updated_at: レコード更新日時

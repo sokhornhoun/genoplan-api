@@ -55,9 +55,13 @@ class Api::V1::Admin::ExportsController < ApplicationController
             ret = order.user.full_name
           elsif attr == 'user_ship_address'
             ret = order.user_ship_address.formatted_address
+          elsif attr == 'created_at'
+            ret = I18n.l order.created_at, format: :long
+          elsif attr == 'completed_at'
+            ret = I18n.l order.completed_at, format: :long
           else
             ret = order.send(attr)
-            ret = number_with_delimiter(ret) if number_attributes.include?(attr)
+            ret = number_with_delimiter(ret.to_i) if number_attributes.include?(attr)
           end
 
           ret
@@ -71,25 +75,27 @@ class Api::V1::Admin::ExportsController < ApplicationController
   def sales
     # check permission
     authorize(Order, :export?)
-    orders = Order.all.includes(:user, :user_ship_address)
-    number_attributes = ['sub_total', 'promotion_total', 'point_total', 'tax_total', 'shipment_total', 'total']
-
+    sql = ("
+      SELECT
+        DATE_FORMAT(completed_at, '%Y/%m') as month,
+        users.id as userid,
+        CONCAT(users.last_name_kanji, ' ', users.first_name_kanji) as username,
+        SUM(orders.quantity) as quantity,
+        SUM(orders.total) as total
+      FROM orders
+      INNER JOIN users ON orders.user_id = users.id
+      GROUP BY month, userid, username
+      ORDER BY month ASC
+    ")
+    sales = ActiveRecord::Base.connection.execute(sql).to_a
+    
     csv_data = CSV.generate(headers: true) do |csv|
-      csv << order_csv_attributes.map { |attr| Order.human_attribute_name(attr) }
+      csv << ['購入年月', '購入者ID', '購入者', '購入個数', '購入金額']
 
-      orders.each do |order|
-        csv << order_csv_attributes.map do |attr|
-          if attr == 'full_name'
-            ret = order.user.full_name
-          elsif attr == 'user_ship_address'
-            ret = order.user_ship_address.formatted_address
-          else
-            ret = order.send(attr)
-            ret = number_with_delimiter(ret) if number_attributes.include?(attr)
-          end
-
-          ret
-        end
+      sales.each do |sale|
+        tmp = sale.flatten
+        tmp[4] = number_with_delimiter(tmp[4].to_i)
+        csv << tmp
       end
     end
 
@@ -116,7 +122,6 @@ class Api::V1::Admin::ExportsController < ApplicationController
         city_town
         address
         phone
-        country_code
         loyalty_points_balance
       }
     end
@@ -135,23 +140,25 @@ class Api::V1::Admin::ExportsController < ApplicationController
       attributes = %w{
         user_id
         full_name
-        number
         email
-        sub_total
+        number
+        created_at
+        quantity
+        sub_total 
         promotion_total
         point_total
         tax_total
         shipment_total
         total
-        payment_state
         shipment_type
+        user_ship_address
         shipment_state
         charge_id
         customer_id
         payment_gateway
+        payment_state
         error_message
         completed_at
-        user_ship_address
       }
     end
 end
