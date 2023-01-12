@@ -15,7 +15,7 @@ Rails.application.configure do
 
   # Ensures that a master key has been made available in either ENV["RAILS_MASTER_KEY"]
   # or in config/master.key. This key is used to decrypt credentials (and other encrypted files).
-  # config.require_master_key = true
+  config.require_master_key = true
 
   # Disable serving static files from the `/public` folder by default since
   # Apache or NGINX already handles this.
@@ -103,5 +103,19 @@ Rails.application.configure do
   # config.active_record.database_resolver = ActiveRecord::Middleware::DatabaseSelector::Resolver
   # config.active_record.database_resolver_context = ActiveRecord::Middleware::DatabaseSelector::Resolver::Session
 
-  config.logger = Logger.new("log/production.log", 7, 100 * 1024 * 1024)
+  config.logger = Logger.new("log/production.log", 7, 500 * 1024 * 1024)
+  config.action_mailer.delivery_method = (ENV.fetch('MAIL_DELIVERY_METHOD') { 'smtp' }).to_sym
+  config.action_mailer.default_url_options = { host: ENV['SITE_DOMAIN'] }
+  config.action_mailer.smtp_settings = {
+    address: ENV['SMTP_ADDRESS'],
+    port: ENV['SMTP_PORT'],
+    domain: ENV['SITE_DOMAIN'],
+    user_name: ENV['SMTP_USERNAME'],
+    password: ENV['SMTP_PASSWORD'],
+    authentication: :login,
+    enable_starttls_auto: true
+  }
+  config.phone_available_countries = [:jp]
+  config.hosts << ENV['SITE_DOMAIN']
+  config.hosts << ENV['FRONT_SITE_DOMAIN']
 end
