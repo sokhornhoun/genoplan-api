@@ -33,6 +33,8 @@ services:
       - ./tmp/sockets:/genoplan_api/tmp/sockets
     expose:
       - 81
+    ports:
+      - 81:81
 
   nginx:
     build:
